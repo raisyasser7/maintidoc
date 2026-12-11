@@ -1,0 +1,5 @@
+composant,option,qualite,temps,memoire,licence,decision
+OCR,Tesseract 5.4.0.20240606,"CER 61.2% ; WER 56.9% ; termes critiques 76.8% (7 pages, 3 documents scannés)",0.4 s/page (3 s pour les 7 pages),RAM +1 Mo,Apache 2.0 (moteur et modèles tessdata_fast),Écarté
+OCR,EasyOCR 1.7.2 (GPU oui),"CER 45.7% ; WER 42.6% ; termes critiques 85.8% (7 pages, 3 documents scannés)",1.3 s/page (9 s pour les 7 pages),RAM +22 Mo ; VRAM 2.23 Go,Apache 2.0,Retenu
+Encodeur texte-image,M-CLIP : clip-ViT-B-32 + clip-ViT-B-32-multilingual-v1 (sentence-transformers),16 requêtes sur 26 avec une figure attendue dans le top 5 (questions en français : 10/20 ; photos : 6/6),0.7 s pour les 54 images du corpus (chargement 10 s),VRAM max 1.13 Go,"Apache 2.0 (encodeur texte) ; CLIP ViT-B/32 : licence non déclarée sur la fiche HF, dépôt d'origine OpenAI CLIP sous MIT (à vérifier)",Écarté
+Encodeur texte-image,SigLIP base multilingue (google/siglip-base-patch16-256-multilingual),18 requêtes sur 26 avec une figure attendue dans le top 5 (questions en français : 12/20 ; photos : 6/6),0.8 s pour les 54 images du corpus (chargement 3 s),VRAM max 1.54 Go,Apache 2.0,Retenu

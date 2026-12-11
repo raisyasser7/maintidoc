@@ -1,0 +1,26 @@
+{
+  "uid": "manuel_cf01/figure_6_1",
+  "document_id": "manuel_cf01",
+  "element_id": "figure_6_1",
+  "version": "v1.2 (2024-05)",
+  "page": 6,
+  "type_element": "figure",
+  "famille_equipement": "chambres_froides",
+  "equipement_id": [
+    "CF-01"
+  ],
+  "type_document": "manuel",
+  "titre_document": "Manuel d'utilisation et de maintenance - chambre froide positive CF-01 (FrigoNord CFP-30)",
+  "groupes_acces": [
+    "techniciens_froid",
+    "responsables"
+  ],
+  "usage_test": [
+    "normal"
+  ],
+  "source_extraction": "pymupdf",
+  "uri_image": "figures/manuel_cf01/figure_6_1.png",
+  "uri_page": "pages/manuel_cf01/p06.png",
+  "index_version": "idx-v0.2",
+  "texte": "Manuel d'utilisation et de maintenance - chambre froide positive CF-01 (FrigoNord CFP-30) — Figure 6.1 - Face avant du régulateur FN-R300 (CF-01) en fonctionnem …"
+}

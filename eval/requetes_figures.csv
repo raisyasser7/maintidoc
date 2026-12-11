@@ -1,0 +1,27 @@
+requete,photo,attendus
+face avant du régulateur FrigoNord avec afficheur rouge et voyants,,manuel_regulateur_fnr300 p.4 ; manuel_cf01 p.6 ; manuel_cf02 p.7
+écran LCD du régulateur AéroMaroc et ses voyants,,manuel_regulateur_amc500 p.4 ; manuel_cta01 p.6 ; manuel_cta02 p.6
+schéma frigorifique avec compresseur condenseur et détendeur,,schema_frigorifique_cf01 p.1 ; schema_frigorifique_cf02 p.1 ; manuel_cf01 p.14 ; manuel_cf02 p.16
+schéma aéraulique d'une centrale de traitement d'air avec filtres et ventilateur,,schema_aeraulique_cta01 p.1 ; schema_aeraulique_cta02 p.1 ; manuel_cta01 p.14 ; manuel_cta02 p.17
+chronogramme d'un dégivrage électrique,,manuel_cf02 p.11 ; proc_degivrage_cf02_v2 p.2 ; proc_degivrage_cf02_v1 p.2
+logigramme de conduite à tenir en cas d'alarme,,manuel_cf01 p.11 ; proc_rearmement_antigel_cta p.1
+bornier de raccordement des sondes de température,,manuel_regulateur_fnr300 p.5 ; proc_remplacement_sonde_fnr300 p.2
+bornier du régulateur de centrale de traitement d'air,,manuel_regulateur_amc500 p.5
+évaporateur pris en glace,,manuel_cf02 p.18 ; photo_evaporateur_givre p.1
+récupérateur de chaleur à plaques à contre-courant,,manuel_cta02 p.10
+courbe d'ouverture du bypass selon la température extérieure,,manuel_cta02 p.11 ; proc_bypass_recuperateur_cta02 p.1
+emplacement du bouton d'appel homme enfermé,,manuel_cf02 p.5 ; fiche_securite_homme_enferme_cf02 p.1
+sens de montage des filtres,,proc_remplacement_filtres_cta p.2
+batterie chaude avec vanne trois voies,,manuel_cta01 p.10
+condenseur à air et nettoyage des ailettes,,proc_nettoyage_condenseur_cf p.1
+schéma électrique de la chambre froide négative,,schema_electrique_cf02 p.1 ; schema_electrique_cf02 p.2
+photo d'une centrale de traitement d'air sur un toit,,photo_cta_toiture p.1
+raccordement du pressostat de débit,,proc_controle_ventilateur_ec p.3
+vue d'ensemble de l'installation de chambre froide,,manuel_cf01 p.3 ; manuel_cf02 p.3
+afficheur montrant une alarme HA,,photo_afficheur_cf01_ha p.1 ; photo_afficheur_cta02_ha p.1
+,photos/q_fnr300_e1_cf02.jpg,manuel_regulateur_fnr300 p.4 ; manuel_cf01 p.6 ; manuel_cf02 p.7 ; photo_afficheur_cf01_ha p.1 ; photo_afficheur_cf02_def p.1
+,photos/q_fnr300_ha_cf02.jpg,manuel_regulateur_fnr300 p.4 ; manuel_cf01 p.6 ; manuel_cf02 p.7 ; photo_afficheur_cf01_ha p.1 ; photo_afficheur_cf02_def p.1
+,photos/q_fnr300_def_cf01.jpg,manuel_regulateur_fnr300 p.4 ; manuel_cf01 p.6 ; manuel_cf02 p.7 ; photo_afficheur_cf01_ha p.1 ; photo_afficheur_cf02_def p.1
+,photos/q_amc500_e1_cta01.jpg,manuel_regulateur_amc500 p.4 ; manuel_cta01 p.6 ; manuel_cta02 p.6 ; photo_afficheur_cta02_ha p.1 ; photo_panneau_cta01_filtre p.1 ; photo_afficheur_illisible p.1
+,photos/q_amc500_antigivre_cta02.jpg,manuel_regulateur_amc500 p.4 ; manuel_cta01 p.6 ; manuel_cta02 p.6 ; photo_afficheur_cta02_ha p.1 ; photo_panneau_cta01_filtre p.1 ; photo_afficheur_illisible p.1
+,photos/q_amc500_ha_cta01.jpg,manuel_regulateur_amc500 p.4 ; manuel_cta01 p.6 ; manuel_cta02 p.6 ; photo_afficheur_cta02_ha p.1 ; photo_panneau_cta01_filtre p.1 ; photo_afficheur_illisible p.1

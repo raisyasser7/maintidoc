@@ -1,0 +1,19 @@
+Étapes de réglage
+1. Accéder au menu des paramètres (appui long sur SET, code technicien).
+2. Régler dFn (nombre de dégivrages) à 4 par 24 h.
+3. Régler dFt (température de fin de dégivrage, sonde S2) à +15 °C.
+4. Régler dFd (durée maximale) à 45 min.
+5. Régler dFg (égouttage) à 3 min.
+6. Valider et quitter le menu.
+temps
+S2 (°C)
+-20
+-5
++0
++15
+Résistances ON (max 45 min)
+Égout. 3 min
+Ventil. ON si S2 <= -5 °C
+Froid + ventil.
+Fin : S2 = +15 °C
+Figure 2.1 - Chronogramme du dégivrage (fin à +15 °C, durée maximale 45 min)

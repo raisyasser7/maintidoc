@@ -1,0 +1,20 @@
+Schéma électrique CTA-02 - puissance
+Puissance 400/230 V
+L / +24 V
+N / 0 V
+Q1
+Disjoncteur
+Sectionneur
+Ventil. EC souffl.
+Q2
+Disjoncteur
+Sectionneur
+Ventil. EC reprise
+Q3
+Disjoncteur
+Alim. AM-C500
+Q4
+Disjoncteur
+Servomoteurs 24 V
+Figure 1.1 - Circuit de puissance de CTA-02
+Sectionneurs de proximité cadenassables sur chaque ventilateur.

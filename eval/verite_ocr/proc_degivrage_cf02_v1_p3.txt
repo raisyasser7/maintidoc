@@ -1,0 +1,12 @@
+Contrôle après réglage
+1. Lancer un dégivrage manuel (appui long sur DEF).
+2. Vérifier l'allumage du voyant DEF orange et l'affichage dEF.
+3. Vérifier la fin du dégivrage à S2 = +15 °C ou au bout de 45 min.
+4. Contrôler visuellement que l'évaporateur est entièrement dégivré.
+5. Noter les valeurs réglées dans l'historique de CF-02.
+Rédigé par
+Vérifié par
+Approuvé par
+Technicien F1 / C1
+Responsable R1
+Responsable R1

@@ -1,0 +1,25 @@
+Schéma électrique CF-02 - circuit de puissance
+Puissance 400/230 V
+L / +24 V
+N / 0 V
+Q1
+Disjoncteur
+Contacteur KM1
+Compresseur
+Q2
+Disjoncteur
+Contacteur KM2
+Ventil. évap. x3
+Q3
+Disjoncteur
+Contacteur KM3
+Résist. 3x1,2 kW
+Q4
+Disjoncteur
+Résist. cadre
+Q5
+Disjoncteur
+Ventil. condens.
+Figure 1.1 - Circuit de puissance de CF-02
+KM1 est commandé par la sortie compresseur du FN-R300 (borne 3), KM2 par la sortie ventilateurs (borne 4), KM3
+par la sortie dégivrage (borne 5). La résistance de cadre de porte est alimentée en permanence.

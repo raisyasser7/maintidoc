@@ -1,0 +1,25 @@
+Schéma électrique CTA-02 - commande
+Commande 24 V
+L / +24 V
+N / 0 V
+B7
+Thermostat antigel
+Entrée AF
+B8-9
+ΔP filtre F7
+ΔP filtre M5
+Entrées FI
+B10
+ΔP débit
+Entrées E1/E2
+B11
+Fin de course
+Entrée dA
+B12
+Contact DAD
+Entrée FS
+B13-15
+0-10 V
+Vannes + bypass
+Figure 2.1 - Circuit de commande de CTA-02
+Repères de bornes identiques à ceux de la notice AM-C500 (figure 5.1).

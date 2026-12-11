@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>L2 MaintiDoc FARIH-RAIS - Rapport</title>
+<style>
+  @page { size: A4; margin: 16mm 16mm 16mm 16mm; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10.1pt; line-height: 1.36; color: #1d2733; }
+  h1 { font-size: 17pt; color: #1f3a5f; border-bottom: 2px solid #1f3a5f; padding-bottom: 3px; margin: 0 0 8px; break-before: page; }
+  h1.first { break-before: auto; }
+  h2 { font-size: 12.5pt; color: #1f3a5f; margin: 11px 0 4px; break-after: avoid; }
+  h2 + p, h2 + table, h2 + div { break-before: avoid; }
+  h3 { font-size: 10.8pt; color: #2c4f7c; margin: 10px 0 4px; }
+  p { margin: 4px 0 6px; text-align: justify; }
+  ul, ol { margin: 3px 0 6px 0; padding-left: 20px; }
+  li { margin: 1px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 5px 0 8px; font-size: 8.6pt; break-inside: auto; }
+  tr { break-inside: avoid; }
+  th { background: #e8eef6; color: #1f3a5f; text-align: left; }
+  th, td { border: 1px solid #b9c6d6; padding: 3px 5px; vertical-align: top; }
+  code { font-family: Consolas, monospace; font-size: 8.8pt; background: #f2f4f7; padding: 0 2px; }
+  pre { font-family: Consolas, monospace; font-size: 8.3pt; background: #f4f6f9; border: 1px solid #d5dde8; padding: 6px 8px; white-space: pre-wrap; margin: 4px 0 8px; }
+  .note { background: #f3f7fc; border-left: 3px solid #2c4f7c; padding: 5px 9px; margin: 6px 0 10px; font-size: 9.5pt; }
+  .warn { background: #fff6e8; border-left: 3px solid #d68910; padding: 5px 9px; margin: 6px 0 10px; font-size: 9.5pt; }
+  .todo { background: #fff3b0; padding: 0 2px; }
+  .fig { text-align: center; margin: 6px 0 2px; break-inside: avoid; }
+  .fig .mermaid { display: block; background: none; border: none; padding: 0; margin: 0; }
+  .fig svg { width: 100% !important; max-width: 100% !important; height: auto !important; max-height: 205mm; }
+  .fig.tall svg { width: auto !important; max-width: 100% !important; max-height: 128mm !important; }
+  .cap { text-align: center; font-size: 8.8pt; color: #4a5a6e; font-style: italic; margin-bottom: 10px; }
+  .cover { height: 245mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover .top { font-size: 10.5pt; color: #4a5a6e; }
+  .cover h0 { display:block; font-size: 30pt; font-weight: 700; color: #1f3a5f; margin-top: 40mm; }
+  .cover .sub { font-size: 15pt; color: #2c4f7c; margin-top: 4mm; }
+  .cover .liv { font-size: 13pt; margin-top: 14mm; }
+  .cover table { width: 70%; font-size: 10pt; }
+  .toc li { margin: 2px 0; }
+  .small { font-size: 8.6pt; }
+  table.small { break-inside: avoid; }
+  .annex table.small { break-inside: auto; }
+  .annex table { font-size: 7.4pt; }
+  .k { white-space: nowrap; }
+  .shot { text-align:center; margin: 6px 0 2px; break-inside: avoid; }
+  .shot img { max-width: 100%; max-height: 92mm; border: 1px solid #b9c6d6; }
+  .veille h1 { font-size: 15pt; }
+  .veille { font-size: 9.6pt; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({ startOnLoad: true, theme: "neutral", flowchart: { htmlLabels: true, curve: "basis" }, sequence: { mirrorActors: false, useMaxWidth: true }, fontSize: 12 });
+</script>
+</head>
+<body>
+
+<!-- ======================================================== PAGE DE GARDE -->
+<div class="cover">
+  <div class="top">EMSI 2026 · Module IA générative multimodale · Enseignante : Pr. Mariam CHERRABI</div>
+  <div>
+    <h0>MaintiDoc</h0>
+    <div class="sub">Assistant documentaire multimodal et agentique pour la maintenance<br>des chambres froides et des centrales de traitement d'air</div>
+    <div class="liv"><b>Livrable 2 sur 6 : ingestion, indexation et recherche multimodale</b> (semaine 2)</div>
+  </div>
+  <div>
+    <table>
+      <tr><th>Équipe</th><td>FARIH-RAIS</td></tr>
+      <tr><th>Membres</th><td>Mohamed Amine FARIH · Yasser RAIS</td></tr>
+      <tr><th>Dépôt Git</th><td><a href="https://github.com/raisyasser7/maintidoc">https://github.com/raisyasser7/maintidoc</a> · tag <code>v0.2-L2</code></td></tr>
+      <tr><th>Document joint</th><td><code>L2_MaintiDoc_FARIH-RAIS_Veille.pdf</code> (veille RAG, 11 sources)</td></tr>
+      <tr><th>Version du rapport</th><td>v2.0 (2026-12)</td></tr>
+    </table>
+    <p class="small">Marques (FrigoNord, AéroMaroc), utilisateurs, tickets et historiques sont fictifs. À ce stade, MaintiDoc <b>retrouve</b> des passages, tableaux, figures et pages ; il ne <b>génère</b> encore aucune réponse (le modèle vision-langage arrive en semaine 3).</p>
+  </div>
+</div>
+
+<h1>Sommaire</h1>
+<ol class="toc">
+  <li>Architecture réalisée et écarts par rapport au livrable 1</li>
+  <li>Résumé de la veille</li>
+  <li>Ingestion : extraction, OCR, découpage, métadonnées</li>
+  <li>Indexation et recherche multimodale, benchmarks des outils</li>
+  <li>Contrôle d'accès et tests automatiques</li>
+  <li>Évaluation sur 20 questions (Recall@5, MRR@10) et analyse de 3 échecs</li>
+  <li>Captures d'écran</li>
+  <li>Difficultés rencontrées et répartition du travail</li>
+</ol>
+<p><b>Annexes :</b> A. Résultat question par question · B. Exemple d'élément indexé · C. Sortie des tests d'accès</p>
+<div class="note"><b>Reproductibilité.</b> Tous les chiffres de ce rapport sont lus dans les fichiers produits par les scripts du dépôt (<code>data/ingestion_resume.json</code>, <code>eval/metriques.json</code>, <code>eval/resultats_evaluation.csv</code>, <code>eval/benchmark_outils.csv</code>) au moment de la génération du PDF ; aucun n'est recopié à la main. Les commandes pour les rejouer depuis un clone neuf figurent dans le <code>README.md</code>. Les outils, versions et licences sont détaillés dans <code>docs/outils_L2.md</code>.</div>
+
+<!-- ======================================================== 1 -->
+<h1>1. Architecture réalisée et écarts par rapport au livrable 1</h1>
+<p>Le livrable 2 réalise la partie « recherche » de l'architecture cible : ingestion du corpus, deux index Qdrant (texte et image), une recherche multimodale fusionnée, l'API <code>POST /search</code> et une page Streamlit de test. Le schéma ci-dessous montre le chemin d'une requête et les deux points de contrôle d'accès actifs (C2 dans la requête Qdrant, C3 à l'ouverture d'une image ou d'une page).</p>
+<div class="fig tall"><pre class="mermaid">{{DIAG_05_chaine_recherche_L2}}</pre></div>
+<div class="cap">Figure 1 – Chaîne de recherche du livrable 2 (source : <code>docs/diagrammes/05_chaine_recherche_L2.mmd</code>)</div>
+<table>
+<tr><th style="width:22%">Point</th><th style="width:30%">Prévu au livrable 1</th><th>Réalisé et justification</th></tr>
+<tr><td>Encodeur texte-image</td><td>« Encodeur type CLIP » multilingue, non choisi</td><td><b>SigLIP base multilingue</b>, retenu après benchmark contre M-CLIP (§ 4.3) : meilleure qualité de rappel des figures pour un coût mémoire faible.</td></tr>
+<tr><td>OCR local</td><td>Outil non choisi</td><td><b>EasyOCR</b>, retenu après benchmark contre Tesseract (§ 4.3) : erreur caractère plus faible et meilleur rappel des termes critiques sur nos scans.</td></tr>
+<tr><td>Fusion des listes</td><td>RRF</td><td><b>RRF pondérée</b> (texte 1, photo → image 0,5, question → image 0). La RRF à poids égaux dégrade le classement (§ 6) ; elle reste disponible pour la comparaison (<code>texte_image_egal</code>).</td></tr>
+<tr><td>Stockage des images</td><td>MinIO, URL signées</td><td>MinIO (bucket privé). Les images ne sont <b>jamais</b> servies par URL directe : elles passent par l'API, qui vérifie les droits (C3). Les URL signées sont inutiles à ce stade.</td></tr>
+<tr><td>Image MinIO</td><td>Image officielle</td><td>Les images officielles <code>minio/minio</code> ne sont plus publiées ; image <code>cgr.dev/chainguard/minio</code> figée par empreinte (AGPLv3, même code serveur).</td></tr>
+<tr><td>Métadonnées</td><td>PostgreSQL</td><td>PostgreSQL 16.4, table <code>elements</code> (colonnes clés + JSONB). Les mêmes métadonnées sont copiées dans le payload Qdrant pour le filtrage.</td></tr>
+<tr><td>Authentification</td><td>Comptes fictifs</td><td>Simulée par l'en-tête <code>X-Utilisateur</code> et <code>config/utilisateurs.yaml</code> (5 utilisateurs, 3 groupes). Un vrai jeton (OIDC) est hors du périmètre du prototype.</td></tr>
+<tr><td>VLM, LangGraph, MCP</td><td>Semaines 3 et 4</td><td>Non commencés, comme prévu au planning du livrable 1.</td></tr>
+</table>
+
+<!-- ======================================================== 2 -->
+<h2>2. Résumé de la veille (document complet : <code>L2_MaintiDoc_FARIH-RAIS_Veille.pdf</code>)</h2>
+<p>La veille a porté sur cinq questions : découper des manuels pour citer page et figure, relier une question ou une photo à une figure, appliquer le contrôle d'accès sans fuite, fusionner plusieurs listes, et évaluer une première version. Onze sources ont été retenues (documentations Qdrant et Microsoft, articles BGE-M3, SigLIP, ColPali, RRF, Ragas, synthèse RAG, OWASP LLM08:2025, billet Anthropic sur le <i>contextual retrieval</i>). Décisions principales : découpage <b>par structure</b> (sections, tableaux et figures repérés par leur légende) avec un <b>en-tête contextuel</b> sans LLM ; <b>filtrage par groupes dans la requête vectorielle</b> (<i>security trimming</i>, OWASP LLM08) plutôt qu'après coup ; <b>fusion par rangs (RRF)</b>, pondérée après mesure ; évaluation par <b>Recall@5 et MRR@10</b> sur un jeu de questions annoté. Reportés : recherche hybride lexicale et reranker (semaine 5), description des figures par le VLM (semaine 3). Écartée pour ce livrable : l'indexation de pages entières par ColPali, trop lourde pour 8 Go de VRAM à côté du VLM.</p>
+
+<!-- ======================================================== 3 -->
+<h1 class="first">3. Ingestion : extraction, OCR, découpage, métadonnées</h1>
+<p>Une seule commande rejoue toute la chaîne : <code>python scripts/ingest.py --corpus corpus/</code>. Elle lit <code>corpus/inventaire.csv</code>, traite chaque document selon son format, enregistre les éléments dans PostgreSQL et leurs images dans MinIO, puis construit les deux index Qdrant.</p>
+<h2>3.1 Extraction selon le format</h2>
+<ul>
+<li><b>PDF texte (30 documents)</b> – PyMuPDF : blocs de texte avec leur position ; tableaux par <code>find_tables()</code> convertis en Markdown ; figures par regroupement des tracés vectoriels (<code>cluster_drawings</code>) situés juste au-dessus d'une légende « Figure x.y », enregistrées en PNG à 150 dpi. Chaque page est aussi rendue en PNG (100 dpi) pour l'affichage. L'en-tête et le pied de page du site fictif sont ignorés.</li>
+<li><b>PDF scannés (3 documents, 7 pages)</b> – aucune couche texte : chaque page est rendue en niveaux de gris à 200 dpi puis passée à l'OCR (EasyOCR, français, GPU). Les lignes parasites (traits du scan lus comme « ——— ») sont retirées. Chaque page devient un élément <code>page</code> indexé en texte <b>et</b> en image ; les légendes de figures sont retrouvées dans le texte OCR.</li>
+<li><b>Images (7 photos et maquettes d'afficheurs)</b> – indexées en image ; leur texte est le titre de l'inventaire (pas d'OCR sur les photos à ce stade).</li>
+</ul>
+<h2>3.2 Découpage retenu et justification</h2>
+<p>Le découpage suit la <b>structure</b> des documents plutôt qu'une taille fixe : un passage = une section (titre numéroté), sans jamais franchir une page, découpé en fenêtres d'environ 180 mots avec 30 mots de chevauchement si la section est longue. Les <b>tableaux</b> (codes d'alarme, seuils) et les <b>figures</b> sont des éléments à part, identifiés par leur numéro (<code>tableau_12_1</code>, <code>figure_6_1</code>). Trois raisons : (1) la citation exigée en semaine 3 porte sur une page et une figure, donc un élément ne doit jamais couvrir deux pages ; (2) un tableau de codes d'alarme coupé en deux perd la correspondance code → action ; (3) le titre du document et celui de la section sont <b>préfixés</b> au texte indexé (en-tête contextuel), ce qui distingue « HA » sur une chambre froide de « HA » sur une CTA, un problème central de notre corpus.</p>
+<h2>3.3 Métadonnées et résultats</h2>
+<p>Chaque élément porte les métadonnées de l'inventaire (<code>document_id</code>, version, famille, <code>equipement_id</code>, type de document, <code>groupes_acces</code>, usage de test) et celles de l'extraction (page, type d'élément, <code>element_id</code>, source d'extraction, chemins MinIO de l'image et de la page, version d'index). Un exemple complet figure en annexe B.</p>
+{{INGESTION}}
+<p>Le script <code>scripts/verifier_ingestion.py</code> compare les figures et tableaux attendus d'après l'inventaire avec les éléments réellement extraits : <b>85 éléments contrôlés, 0 écart</b>. L'extraction et l'OCR représentent l'essentiel du temps ; l'encodage lui-même ne prend que quelques secondes sur la RTX 4060.</p>
+
+<!-- ======================================================== 4 -->
+<h1 class="first">4. Indexation et recherche multimodale</h1>
+<h2>4.1 Index Qdrant</h2>
+<table>
+<tr><th>Collection</th><th>Contenu</th><th>Encodeur</th><th>Dimension</th></tr>
+<tr><td><code>maintidoc_texte</code></td><td>passages, tableaux, figures (légende), pages scannées (OCR), photos (titre)</td><td>BAAI/bge-m3 (MIT), FP16, révision figée</td><td>1024, cosinus</td></tr>
+<tr><td><code>maintidoc_image</code></td><td>figures découpées, pages scannées, photos</td><td>google/siglip-base-patch16-256-multilingual (Apache 2.0)</td><td>768, cosinus</td></tr>
+</table>
+<p>Le payload de chaque point reprend toutes les métadonnées de l'élément. Des index de payload (<code>groupes_acces</code>, <code>document_id</code>, <code>type_element</code>, <code>famille_equipement</code>) rendent le filtrage rapide. La ré-ingestion recrée les collections (pas de doublons). Les révisions exactes des modèles sont figées dans <code>src/indexation/encodeurs.py</code>.</p>
+<h2>4.2 Recherche et fusion</h2>
+<p>Trois listes de 20 candidats sont calculées, toutes <b>filtrées par les groupes de l'utilisateur dans la requête Qdrant</b> : (1) question → BGE-M3 → index texte ; (2) question → SigLIP texte → index image ; (3) si une photo est jointe, photo → SigLIP image → index image. Elles sont fusionnées par <b>Reciprocal Rank Fusion pondérée</b> : score(d) = Σ w<sub>liste</sub> / (60 + rang), avec w = 1 pour la liste texte, 0,5 pour la liste photo et 0 pour la liste question → image (choix mesuré au § 6 ; les trois listes restent calculées et la configuration à poids égaux reste disponible). Le top 5 renvoie pour chaque résultat le document, la page, le type d'élément, un extrait ou une miniature, le score fusionné et le rang dans chaque liste. L'API expose <code>POST /search</code> (question, photo facultative, configuration) ; la page Streamlit permet de choisir l'utilisateur fictif, de poser la question, de joindre une photo et d'ouvrir une page.</p>
+<h2>4.3 Benchmarks des outils non fixés</h2>
+<p>Le cahier des charges ne fixe ni l'OCR ni l'encodeur texte-image : deux options ont été comparées pour chacun, sur nos données, selon quatre critères (qualité, temps, mémoire, licence). <b>OCR</b> : vérité terrain = texte des 7 pages scannées, relevé à partir des sources des documents (<code>eval/verite_ocr/</code>) ; mesures de CER, WER et rappel des termes critiques (codes d'alarme, valeurs, unités). <b>Encodeurs</b> : 20 questions en français visant une figure précise et 6 photos d'afficheurs (<code>eval/requetes_figures.csv</code>) ; mesure du nombre de requêtes dont la figure attendue est dans le top 5.</p>
+{{BENCHMARK}}
+<p><b>Lecture.</b> Les CER restent élevés pour les deux OCR, car nos scans simulés comportent des schémas électriques dont les étiquettes courtes sont dispersées ; c'est le rappel des <b>termes critiques</b> qui compte pour la recherche, et EasyOCR y gagne nettement sur les schémas. Son coût (VRAM ~2 Go, quelques secondes de plus) n'intervient qu'à l'ingestion. Pour les encodeurs, les deux modèles retrouvent toutes les photos ; SigLIP est meilleur sur les questions en français, ce qui est notre cas d'usage principal. Licences compatibles dans les deux cas (Apache 2.0) ; la licence du CLIP ViT-B/32 d'origine utilisé par M-CLIP n'est pas déclarée sur sa fiche, autre argument contre lui.</p>
+
+<!-- ======================================================== 5 -->
+<h1 class="first">5. Contrôle d'accès</h1>
+<p>Trois groupes (<code>techniciens_froid</code>, <code>techniciens_cta</code>, <code>responsables</code>) et cinq utilisateurs fictifs sont déclarés dans <code>config/utilisateurs.yaml</code>. Les groupes de chaque document viennent de la colonne <code>groupe_acces</code> de l'inventaire et sont copiés sur <b>chaque élément</b> à l'ingestion. Le contrôle s'applique à trois endroits :</p>
+<ul>
+<li><b>Avant la recherche (C2)</b> – le filtre <code>groupes_acces ∈ groupes de l'utilisateur</code> est passé à Qdrant dans la requête elle-même (<code>query_filter</code>), sur les trois listes. Un élément interdit n'entre donc jamais dans les candidats, ni dans la fusion, ni dans les scores. Ce n'est pas un filtrage après coup.</li>
+<li><b>À l'affichage (C3)</b> – <code>GET /elements/{doc}/{element}/image</code> et <code>GET /documents/{doc}/pages/{n}</code> vérifient les droits avant de lire MinIO : <b>403</b> si le document est interdit, <b>401</b> si l'utilisateur est inconnu. Deviner un identifiant ne suffit donc pas.</li>
+<li><b>Défense en profondeur</b> – le moteur revérifie chaque résultat avant de le renvoyer ; un utilisateur inconnu est refusé avant toute recherche.</li>
+</ul>
+<p>Le document piégé (<code>note_service_cta_piegee</code>, tentative d'injection de prompt) est réservé au groupe <code>responsables</code> : un technicien CTA ne peut pas le retrouver, ce qui réduit l'exposition avant même la mise en place des défenses contre l'injection en semaine 4.</p>
+<h2>5.1 Tests automatiques (<code>pytest tests/</code>)</h2>
+<p>Les tests sont autonomes : ils ingèrent 7 vrais documents du corpus dans un Qdrant en mémoire avec un encodeur de test déterministe (ni GPU, ni Docker), puis interrogent le moteur et l'API. <b>11 tests, tous réussis</b> :</p>
+<table class="small">
+<tr><th>Test</th><th>Ce qui est vérifié</th></tr>
+<tr><td>Technicien froid → questions CTA (3 variantes)</td><td>Aucun résultat CTA, même quand la question cite explicitement « CTA-01 » ou <code>manuel_cta01</code>.</td></tr>
+<tr><td>Technicien CTA</td><td>Ni document froid, ni note de service piégée.</td></tr>
+<tr><td>Photo de l'autre famille</td><td>Une photo d'afficheur CTA envoyée par un technicien froid ne renvoie que des documents froid.</td></tr>
+<tr><td>Filtre avant la recherche + témoin</td><td>Les listes de candidats elles-mêmes sont filtrées ; le témoin sans filtre prouve que la même question atteint bien la CTA (le test n'est donc pas vide de sens).</td></tr>
+<tr><td>Responsable</td><td>Voit les deux familles et le document piégé.</td></tr>
+<tr><td>Utilisateur inconnu</td><td>Refusé (401 dans l'API).</td></tr>
+<tr><td>API : image et page interdites</td><td>403 pour un document d'un autre groupe, 200 pour un document autorisé, 401 sans utilisateur.</td></tr>
+<tr><td>API : <code>/search</code></td><td>Les résultats renvoyés respectent les groupes de l'utilisateur.</td></tr>
+</table>
+<p>La sortie complète de <code>pytest</code> est en annexe C. L'évaluation (§ 6) contient en outre deux questions d'accès sur l'index réel (Q19, Q20) : refus respecté dans toutes les configurations.</p>
+
+<!-- ======================================================== 6 -->
+<h1 class="first">6. Évaluation de la recherche</h1>
+<h2>6.1 Protocole</h2>
+<p>Le fichier <code>eval/questions_test.csv</code> contient 20 questions : 10 en texte seul, 4 avec photo, 3 <b>ambiguës</b> (codes HA et E1, qui existent dans les deux familles avec des sens différents ; deux avec photo), 1 <b>contradictoire</b> (température de fin de dégivrage de CF-02 : la v2 en vigueur et la v1 obsolète divergent) et 2 questions d'<b>accès</b> (un technicien demande un document qui ne lui est pas autorisé). Il y a donc 6 questions avec photo. Pour chaque question, les éléments attendus sont listés sous la forme <code>document_id p.N</code> ; un résultat est correct si son document et sa page correspondent à l'un d'eux. Le script <code>scripts/evaluer_recherche.py</code> calcule <b>Recall@5</b> (part des questions avec au moins un élément attendu dans le top 5) et <b>MRR@10</b> (moyenne de 1/rang du premier élément attendu dans le top 10, 0 s'il est absent) sur les 18 questions hors accès, et vérifie le refus sur les 2 questions d'accès (bonus).</p>
+<p>Trois configurations sont comparées : <b>texte seul</b> (liste 1), <b>texte + images avec RRF à poids égaux</b> (réglage de départ) et <b>texte + images avec RRF pondérée</b> (configuration retenue).</p>
+{{METRIQUES}}
+{{PAR_TYPE}}
+<h2>6.2 Lecture des résultats</h2>
+<p><b>La recherche texte seule est la meilleure sur ce jeu</b> : toutes les questions trouvent un élément attendu dans le top 5, et le premier bon résultat est en moyenne au rang 1 ou 2. La fusion à <b>poids égaux</b> dégrade nettement le classement : les questions ambiguës sortent toutes du top 5 et une question texte (Q07) aussi. La fusion <b>pondérée retenue</b> (photo 0,5, question → image 0) garde le rappel de la recherche texte et ne perd qu'un peu de MRR, entièrement sur les questions avec photo. Le balayage ci-dessous, calculé sur les mêmes listes de candidats, montre que c'est la liste <b>question → image</b> qui apporte le bruit : dès qu'on la coupe, le rappel remonte à 1.</p>
+{{BALAYAGE}}
+<p><b>Pourquoi les images n'aident pas encore.</b> (1) Les légendes des figures et les titres des photos sont déjà indexés en texte : la liste texte « voit » déjà ces éléments. (2) En RRF à poids égaux, un élément présent dans les deux index (figure, photo) reçoit deux votes, un passage ou un tableau un seul : la fusion favorise mécaniquement les images, alors que les réponses sont surtout dans les tableaux et passages. (3) L'encodeur texte de SigLIP associe des questions techniques en français aux images de façon peu fiable (12 requêtes sur 20 seulement au benchmark).</p>
+<p><b>Limites et honnêteté sur le réglage.</b> Les poids ont été choisis en regardant ces 18 questions : le résultat de la configuration retenue est donc optimiste (risque de surapprentissage). Il sera revalidé en semaine 5 sur un second jeu de questions, écrit sans regarder les résultats. Les éléments attendus ont été annotés avant l'évaluation et n'ont pas été modifiés après ; certains sont incomplets (voir l'échec 3). Six questions avec photo, c'est peu pour conclure sur l'apport de l'image : nous gardons la liste photo, la seule à apporter une information que le texte de la question n'a pas.</p>
+
+<h2>6.3 Analyse de trois échecs</h2>
+<p>Les trois échecs ci-dessous sont analysés sur la configuration à poids égaux, où ils sont visibles, en indiquant ce qui se passe dans les deux autres configurations.</p>
+<h3>Échec 1 – Q15 (ambiguë, photo) : « Que signifie l'alarme HA affichée ? » + photo de l'AM-C500 (CTA-01)</h3>
+<p><b>Observé.</b> Les rangs 1 et 2 sont deux <b>photos</b> : l'afficheur de la CTA-02 en HA, puis celui de la chambre froide CF-01 en HA. Aucun élément attendu (<code>manuel_cta01</code> p.12-13, <code>codes_alarme_amc500</code> p.1) n'est dans le top 5. En texte seul, le premier bon résultat est au rang 3, derrière les manuels CF-01 et CF-02. En pondérée, il est au rang 5.</p>
+<p><b>Cause.</b> La question seule est ambiguë par construction : « HA » existe dans les deux familles. La photo devrait lever l'ambiguïté, mais l'encodeur image retient surtout « un afficheur avec HA en gros » et rapproche la photo d'autres photos, y compris celle d'un régulateur FrigoNord. Les photos du corpus sont des quasi-doublons de la photo de la question ; elles ne sont pas des sources citables.</p>
+<p><b>Correction prévue.</b> (a) Ne pas mettre les photos du corpus en concurrence avec les pages de documentation, mais les utiliser pour <b>identifier l'équipement</b> (leur <code>equipement_id</code>) et filtrer ou favoriser ses documents. (b) En semaine 3, faire lire l'afficheur et le logo par le VLM (« AéroMaroc AM-C500 ») avant la recherche. (c) Si l'équipement reste incertain, demander lequel au lieu de répondre.</p>
+<h3>Échec 2 – Q07 (texte) : « Quelles sont les dernières interventions sur CF-02 et quel ticket est encore ouvert ? »</h3>
+<p><b>Observé.</b> À poids égaux, les rangs 1 à 3 sont deux figures du manuel CF-02 et la photo de l'afficheur CF-02 ; le premier élément de <code>historique_cf02</code> arrive au rang 6. En texte seul et en pondérée, il est au rang 2, mais derrière <b><code>historique_cf01</code></b>.</p>
+<p><b>Cause.</b> Deux défauts distincts. (1) Les historiques sont des tableaux et du texte, sans image : ils ne reçoivent qu'un vote dans la fusion, alors que les figures « CF-02 », retrouvées par la liste question → image, en reçoivent deux. (2) L'encodeur dense distingue mal « CF-01 » de « CF-02 » : deux historiques de même structure ont des vecteurs très proches.</p>
+<p><b>Correction prévue.</b> Extraire de la question les identifiants d'équipement (expression régulière <code>CF-0x</code> / <code>CTA-0x</code>) et les utiliser comme <b>filtre ou bonus</b> sur la métadonnée <code>equipement_id</code> ; tester en semaine 5 la recherche hybride lexicale (vecteurs creux de BGE-M3), qui traite un identifiant comme un mot exact.</p>
+<h3>Échec 3 – Q17 (ambiguë, photo) : « Le voyant rouge clignote avec HA : quelle procédure appliquer ? » + photo du FN-R300 (CF-02)</h3>
+<p><b>Observé.</b> À poids égaux, le rang 1 est la photo de l'afficheur de <b>CF-01</b> (même régulateur FN-R300, même code HA), puis des figures de façades de régulateurs ; la page attendue <code>manuel_cf02</code> p.14 n'est pas dans le top 5. En texte seul et en pondérée, le rang 1 est <code>codes_alarme_fnr300</code> <b>p.2</b> (tableau « voyant et état associés à chaque code »), compté comme faux, et la bonne page du manuel CF-02 est au rang 3.</p>
+<p><b>Cause.</b> (1) CF-01 et CF-02 utilisent le même régulateur : une photo de l'afficheur ne permet pas de distinguer les deux chambres. Seule la valeur affichée ou l'étiquette de l'équipement le peut. (2) <b>Erreur d'annotation</b> : la page 2 du tableau des codes décrit bien le voyant rouge clignotant associé à HA ; elle répond en partie à la question et aurait dû figurer dans les éléments attendus. Nous ne l'avons pas ajoutée après coup pour ne pas biaiser la mesure ; elle sera ajoutée dans le second jeu de questions.</p>
+<p><b>Correction prévue.</b> Demander ou déduire l'équipement exact (étiquette, historique de l'utilisateur) quand deux équipements partagent le même régulateur ; relire l'annotation des 20 questions à deux, avec le tableau des codes sous les yeux.</p>
+
+
+<!-- ======================================================== 7 -->
+<h1 class="first">7. Captures d'écran</h1>
+<div class="shot"><img src="{{CAPTURE_recherche_texte}}"></div>
+<div class="cap">Capture 1 – Recherche texte (technicien froid) : « Que signifie l'alarme HA sur la chambre froide CF-01 et que faut-il faire ? »</div>
+<div class="shot"><img src="{{CAPTURE_recherche_photo}}"></div>
+<div class="cap">Capture 2 – Recherche avec photo de l'afficheur FN-R300 (code E1, CF-02), technicien froid, configuration retenue. Les premiers résultats sont des faces avant du même régulateur : l'image identifie le modèle d'afficheur, pas la signification du code (limite analysée au § 6.3)</div>
+<div class="shot"><img src="{{CAPTURE_acces_refuse}}"></div>
+<div class="cap">Capture 3 – Accès refusé : un technicien froid tente d'ouvrir une page du manuel CTA-01 (403)</div>
+
+<!-- ======================================================== 8 -->
+<h1 class="first">8. Difficultés rencontrées et répartition du travail</h1>
+<h2>8.1 Difficultés et solutions</h2>
+<table>
+<tr><th style="width:30%">Difficulté</th><th>Solution</th></tr>
+<tr><td>Images Docker officielles de MinIO retirées</td><td>Image Chainguard équivalente, figée par empreinte SHA-256 dans <code>docker-compose.yml</code>.</td></tr>
+<tr><td>Version du serveur Qdrant plus ancienne que le client</td><td>Serveur aligné sur 1.20.3 (client 1.20.1) avant la première indexation.</td></tr>
+<tr><td>OCR des scans : traits et cadres lus comme du texte</td><td>Filtre des lignes non alphanumériques ; mesure par rappel des termes critiques plutôt que par le seul CER.</td></tr>
+<tr><td>Tableaux sans légende dans certains documents</td><td>Légende remplacée par le titre de section, titre du document préfixé : le tableau reste trouvable et citable.</td></tr>
+<tr><td>Listes image trop bruitées à poids égaux</td><td>RRF pondérée, mesurée et documentée ; réglage à revalider sur un jeu séparé (risque de surapprentissage).</td></tr>
+<tr><td>API de <code>transformers</code> 5 (sorties SigLIP)</td><td>Adaptation de l'encodeur (lecture de <code>pooler_output</code>), versions figées dans <code>requirements.txt</code>.</td></tr>
+<tr><td>Tests d'accès dépendants du GPU et de Docker</td><td>Encodeur de test déterministe et Qdrant en mémoire : <code>pytest tests/</code> passe sur n'importe quel poste.</td></tr>
+</table>
+<h2>8.2 Répartition du travail (semaine 2)</h2>
+<table>
+<tr><th style="width:22%">Membre</th><th>Réalisations</th></tr>
+<tr><td>Yasser RAIS</td><td>Ingestion (PyMuPDF, OCR, découpage, figures), index Qdrant texte et image, benchmarks OCR et encodeurs, évaluation (questions, Recall@5, MRR@10), veille fiches 1 à 3.</td></tr>
+<tr><td>Mohamed Amine FARIH</td><td>Docker Compose (Qdrant, PostgreSQL, MinIO), API FastAPI, contrôle d'accès et tests <code>pytest</code>, page Streamlit, captures, veille fiches 4 et 5, relecture des sources.</td></tr>
+<tr><td>Ensemble</td><td>Choix du découpage, analyse des échecs, rédaction du rapport et du README, tag <code>v0.2-L2</code>.</td></tr>
+</table>
+<h2>8.3 Suite (semaine 3)</h2>
+<p>Brancher Qwen2.5-VL (quantifié en 4 bits pour tenir dans 8 Go) sur le top 5 pour générer une réponse citée (document, page, figure), vérifier les citations, et lever les ambiguïtés HA / E1 en demandant l'équipement quand la photo ne suffit pas.</p>
+
+<!-- ======================================================== ANNEXES -->
+<h1>Annexes</h1>
+<div class="annex">
+<h2>A. Résultat question par question</h2>
+<p class="small">✔ = au moins un élément attendu dans le top 5 ; « rang » = rang du premier élément attendu dans le top 10.</p>
+{{EVAL}}
+<h2>B. Exemple d'élément indexé (payload Qdrant / ligne PostgreSQL)</h2>
+{{EXEMPLE}}
+<h2>C. Sortie de <code>pytest tests/ -v</code></h2>
+{{TESTS}}
+</div>
+</body>
+</html>

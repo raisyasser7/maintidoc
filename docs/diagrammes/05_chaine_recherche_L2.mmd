@@ -1,0 +1,16 @@
+flowchart TB
+  Q["Question<br/>(+ photo facultative)"] --> API["FastAPI POST /search<br/>X-Utilisateur"]
+  API --> D{"Droits<br/>config/utilisateurs.yaml"}
+  D -- "inconnu : 401" --> X["Refus"]
+  D -- "filtre groupes_acces<br/>(C2, dans la requête)" --> T["BGE-M3<br/>question → vecteur 1024"]
+  D -- "même filtre" --> C["SigLIP multilingue<br/>question → vecteur image"]
+  D -- "même filtre" --> P["SigLIP multilingue<br/>photo → vecteur image"]
+  T --> QT[("Qdrant<br/>maintidoc_texte")]
+  C --> QI[("Qdrant<br/>maintidoc_image")]
+  P --> QI
+  QT -- "20 candidats" --> F["Fusion RRF pondérée, k = 60<br/>poids texte 1 · question→image 0 · photo 0,5"]
+  QI -- "20 + 20 candidats" --> F
+  F --> R["Top 5 : document, page,<br/>élément, extrait, score"]
+  R --> M["Miniature / page<br/>GET → contrôle C3 (403)"]
+  M --> MI[("MinIO<br/>figures, pages, photos")]
+  M --> PG[("PostgreSQL<br/>métadonnées éléments")]

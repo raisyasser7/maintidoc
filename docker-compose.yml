@@ -1,0 +1,43 @@
+# MaintiDoc - services de stockage du livrable 2
+# Lancement : docker compose up -d   (variables lues dans .env, voir .env.example)
+name: maintidoc
+
+services:
+  qdrant:                       # base vectorielle (index texte et index image)
+    image: qdrant/qdrant:v1.20.3   # même version mineure que qdrant-client 1.20.1
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"   # aucun envoi de télémétrie vers l'extérieur
+    ports: ["6333:6333"]
+    volumes: ["qdrant_data:/qdrant/storage"]
+    restart: unless-stopped
+
+  postgres:                     # métadonnées des éléments indexés
+    image: postgres:16.4-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-maintidoc}
+      POSTGRES_USER: ${POSTGRES_USER:-maintidoc}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?definir POSTGRES_PASSWORD dans .env}
+    ports: ["5432:5432"]
+    volumes: ["pg_data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U maintidoc"]
+      interval: 5s
+      retries: 10
+    restart: unless-stopped
+
+  minio:                        # fichiers : images des figures, pages et photos
+    # Les images officielles minio/minio ne sont plus publiées (Docker Hub, quay.io).
+    # Image Chainguard compilée depuis les sources de MinIO (AGPLv3), figée par digest.
+    image: cgr.dev/chainguard/minio@sha256:3eca1c5c75b305c0e37c68409620bfce0b3535927ff0fd948992b238e9edc7c1
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-maintidoc}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?definir MINIO_ROOT_PASSWORD dans .env}
+    ports: ["9000:9000", "9001:9001"]
+    volumes: ["minio_data:/data"]
+    restart: unless-stopped
+
+volumes:
+  qdrant_data:
+  pg_data:
+  minio_data:

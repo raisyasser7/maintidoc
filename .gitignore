@@ -30,3 +30,8 @@ dist/
 # Système
 .DS_Store
 Thumbs.db
+
+# Livrable 2 : caches de modèles, données générées
+.cache/
+data/
+.pytest_cache/

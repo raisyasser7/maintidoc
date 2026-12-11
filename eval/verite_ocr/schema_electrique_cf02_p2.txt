@@ -1,0 +1,25 @@
+Schéma électrique CF-02 - circuit de commande
+Commande 230 V
+L / +24 V
+N / 0 V
+B7-8
+Sonde S1
+FN-R300 entrée S1
+B9-10
+Sonde S2
+FN-R300 entrée S2
+B11
+Contact porte
+Entrée porte
+B12
+Bouton appel
+Entrée Ho
+B13
+Pressostat HP
+Pressostat BP
+Chaîne sécurité
+B6
+Relais alarme
+Buzzer / report
+Figure 2.1 - Circuit de commande de CF-02
+Repères de bornes identiques à ceux de la notice FN-R300 (figure 5.1). Toute intervention se fait après consignation.

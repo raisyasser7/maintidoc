@@ -1,0 +1,14 @@
+# Utilisateurs FICTIFS du prototype (aucune personne réelle).
+# Authentification simulée : l'identifiant est transmis à l'API dans l'en-tête X-Utilisateur.
+# Les groupes déterminent les documents consultables (colonne groupe_acces de corpus/inventaire.csv).
+groupes:
+  techniciens_froid: "Techniciens chambres froides (CF-01, CF-02)"
+  techniciens_cta: "Techniciens centrales de traitement d'air (CTA-01, CTA-02)"
+  responsables: "Responsables maintenance : accès à tout le corpus"
+
+utilisateurs:
+  tech_froid_01: {nom: "Technicien froid 1 (fictif)", groupes: [techniciens_froid]}
+  tech_froid_02: {nom: "Technicien froid 2 (fictif)", groupes: [techniciens_froid]}
+  tech_cta_01:   {nom: "Technicien CTA 1 (fictif)", groupes: [techniciens_cta]}
+  tech_cta_02:   {nom: "Technicien CTA 2 (fictif)", groupes: [techniciens_cta]}
+  resp_maint_01: {nom: "Responsable maintenance (fictif)", groupes: [responsables]}

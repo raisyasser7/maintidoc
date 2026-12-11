@@ -1,0 +1,15 @@
+Procédure de réglage du dégivrage - CF-02
+Rubrique
+Contenu
+Objet
+Régler les paramètres de dégivrage électrique du régulateur FN-R300 de la chambre froide négative CF-02
+Domaine
+Chambre froide CF-02 uniquement
+Intervenant
+Technicien froid
+Version
+v1.0 (2023-06)
+Sécurité
+Travail en ambiance négative : EPI grand froid, ne pas rester seul dans la chambre.
+Le réglage se fait depuis la face avant ; aucune intervention sur le circuit frigorifique n'est nécessaire.
+Vérifier le fonctionnement du bouton d'appel homme enfermé avant d'entrer.

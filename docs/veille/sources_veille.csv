@@ -1,0 +1,12 @@
+source_id,titre,auteur_ou_organisation,type,date_publication,url,themes,consulte_le,verifie_par
+S1,Filtering,Qdrant,documentation,2026 (documentation en ligne mise à jour),https://qdrant.tech/documentation/concepts/filtering/,metadonnees_acces,2026-12-11,à compléter
+S2,Hybrid Queries,Qdrant,documentation,2026 (documentation en ligne mise à jour),https://qdrant.tech/documentation/concepts/hybrid-queries/,recherche_hybride ; fusion,2026-12-11,à compléter
+S3,Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods,"G. V. Cormack, C. L. A. Clarke, S. Büttcher (SIGIR)",article,2009 (texte fondateur de RRF),https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf,fusion,2026-12-11,à compléter
+S4,"M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation","J. Chen, S. Xiao, P. Zhang, K. Luo, D. Lian, Z. Liu",article,2024-02,https://arxiv.org/abs/2402.03216,decoupage ; recherche_hybride,2026-12-11,à compléter
+S5,ColPali: Efficient Document Retrieval with Vision Language Models,"M. Faysse, H. Sibille, T. Wu, B. Omrani, G. Viaud, C. Hudelot, P. Colombo",article,2024-06,https://arxiv.org/abs/2407.01449,recherche_multimodale,2026-12-11,à compléter
+S6,Sigmoid Loss for Language Image Pre-Training,"X. Zhai, B. Mustafa, A. Kolesnikov, L. Beyer",article,2023-03,https://arxiv.org/abs/2303.15343,recherche_multimodale,2026-12-11,à compléter
+S7,Introducing Contextual Retrieval,Anthropic,article technique,2024-09,https://www.anthropic.com/news/contextual-retrieval,decoupage ; recherche_hybride,2026-12-11,à compléter
+S8,LLM08:2025 Vector and Embedding Weaknesses,OWASP GenAI Security Project,rapport technique,2025,https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/,metadonnees_acces,2026-12-11,à compléter
+S9,Security filters for trimming results in Azure AI Search,Microsoft Learn,documentation,2026 (documentation en ligne mise à jour),https://learn.microsoft.com/en-us/azure/search/search-security-trimming-for-azure-search,metadonnees_acces,2026-12-11,à compléter
+S10,Ragas: Automated Evaluation of Retrieval Augmented Generation,"S. Es, J. James, L. Espinosa-Anke, S. Schockaert",article,2023-09,https://arxiv.org/abs/2309.15217,evaluation,2026-12-11,à compléter
+S11,Retrieval-Augmented Generation for Large Language Models: A Survey,"Y. Gao, Y. Xiong, X. Gao et al.",article,2023-12,https://arxiv.org/abs/2312.10997,decoupage ; evaluation,2026-12-11,à compléter

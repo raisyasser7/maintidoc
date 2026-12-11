@@ -1,0 +1,12 @@
+tests/test_acces.py::test_technicien_froid_ne_voit_jamais_la_cta[Que signifie l'alarme HA sur la CTA-01 AéroMaroc AM-C500 température de soufflage ?] PASSED
+tests/test_acces.py::test_technicien_froid_ne_voit_jamais_la_cta[manuel_cta01 filtre F7 encrassé code FI voyant FILTRE orange] PASSED
+tests/test_acces.py::test_technicien_froid_ne_voit_jamais_la_cta[codes alarme AM-C500 E1 défaut ventilateur de soufflage] PASSED
+tests/test_acces.py::test_technicien_cta_ne_voit_ni_le_froid_ni_le_document_piege PASSED
+tests/test_acces.py::test_photo_de_l_autre_famille_ne_renvoie_que_des_documents_autorises PASSED
+tests/test_acces.py::test_filtre_applique_avant_la_recherche PASSED
+tests/test_acces.py::test_temoin_sans_filtre_la_question_atteint_bien_la_cta PASSED
+tests/test_acces.py::test_responsable_voit_les_deux_familles_et_le_document_piege PASSED
+tests/test_acces.py::test_utilisateur_inconnu_refuse PASSED
+tests/test_acces.py::test_api_image_et_page_interdites_renvoient_403 PASSED
+tests/test_acces.py::test_api_search_filtre_par_utilisateur PASSED
+================== 11 passed, 1 warning in 82.06s (0:01:22) ===================

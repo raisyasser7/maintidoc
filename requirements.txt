@@ -1,0 +1,41 @@
+# MaintiDoc - livrable 2 : versions figées (Python 3.11, Windows 11, CUDA 12.6)
+# PyTorch avec CUDA : installer d'abord
+#   pip install torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cu126
+# (sans GPU : retirer --index-url, la version CPU est utilisée automatiquement)
+torch==2.14.1
+torchvision==0.29.1
+
+# Extraction et OCR
+pymupdf==2.2
+pillow==13.0.0
+pytesseract==0.3.13          # nécessite Tesseract 5.4 installé (voir README)
+easyocr==1.7.2               # second OCR du benchmark
+opencv-python-headless==5.1.0.95
+
+# Embeddings
+sentence-transformers==6.3.0
+transformers==5.27.0
+tokenizers==0.23.3
+huggingface_hub==2.7.0
+safetensors==0.8.0
+sentencepiece==0.2.3
+protobuf==7.37.0
+numpy==2.4.6
+
+# Stockage
+qdrant-client==1.20.1
+psycopg[binary]==3.3.10
+minio==7.2.20
+
+# API, interface, tests
+fastapi==0.167.0
+starlette==1.10.0
+uvicorn[standard]==0.56.0
+python-multipart==0.0.34
+streamlit==1.68.0
+requests==2.34.2
+httpx==0.29.0
+pytest==9.2.0
+PyYAML==6.0.4
+pandas==3.1.2
+psutil==7.2.2

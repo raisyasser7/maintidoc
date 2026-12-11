@@ -1,0 +1,15 @@
+moteur,document_id,page,cer,wer,rappel_termes_critiques,secondes
+tesseract,schema_electrique_cf02,1,0.618,0.591,0.697,0.47
+tesseract,schema_electrique_cf02,2,0.611,0.532,0.706,0.43
+tesseract,proc_degivrage_cf02_v1,1,0.582,0.418,1.0,0.56
+tesseract,proc_degivrage_cf02_v1,2,0.511,0.467,0.947,0.52
+tesseract,proc_degivrage_cf02_v1,3,0.439,0.343,1.0,0.43
+tesseract,schema_electrique_cta02,1,0.821,0.942,0.5,0.35
+tesseract,schema_electrique_cta02,2,0.801,0.847,0.528,0.37
+easyocr,schema_electrique_cf02,1,0.431,0.42,0.818,1.5
+easyocr,schema_electrique_cf02,2,0.439,0.392,0.912,1.42
+easyocr,proc_degivrage_cf02_v1,1,0.34,0.304,0.917,1.48
+easyocr,proc_degivrage_cf02_v1,2,0.475,0.448,0.789,1.62
+easyocr,proc_degivrage_cf02_v1,3,0.482,0.357,0.889,1.26
+easyocr,schema_electrique_cta02,1,0.557,0.596,0.875,1.24
+easyocr,schema_electrique_cta02,2,0.544,0.514,0.806,1.3
