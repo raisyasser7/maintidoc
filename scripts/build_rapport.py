@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "docs" / "rapport" / "rapport_L1.html"
 BUILD = ROOT / "docs" / "rapport" / "build"
-DEFAULT_PDF = ROOT.parent / "L1_MaintiDoc_FARIH-RAIS" / "L1_MaintiDoc_FARIH-RAIS_Rapport.pdf"
+DEFAULT_PDF = ROOT / "livrables" / "Livrable_1" / "L1_MaintiDoc_FARIH-RAIS" / "L1_MaintiDoc_FARIH-RAIS_Rapport.pdf"
 
 BROWSERS = [
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",

@@ -1,0 +1,21 @@
+question_id,question,photo,utilisateur,elements_attendus,type_question
+Q01,Que signifie l'alarme HA sur la chambre froide CF-01 et que faut-il faire ?,,tech_froid_01,manuel_cf01 p.13 ; manuel_cf01 p.12 ; codes_alarme_fnr300 p.1,texte
+Q02,Quel est le seuil d'alarme du filtre F7 de la CTA-01 ?,,tech_cta_01,manuel_cta01 p.9 ; proc_remplacement_filtres_cta p.1,texte
+Q03,Quelle résistance doit-on mesurer sur une sonde NTC plongée dans l'eau glacée à 0 °C ?,,tech_froid_01,proc_remplacement_sonde_fnr300 p.2 ; manuel_regulateur_fnr300 p.12,texte
+Q04,Comment réarmer la centrale après une alarme antigel AF ?,,tech_cta_01,proc_rearmement_antigel_cta p.2 ; proc_rearmement_antigel_cta p.1,texte
+Q05,Que faire si une personne est enfermée dans la chambre froide négative ?,,tech_froid_02,fiche_securite_homme_enferme_cf02 p.1 ; manuel_cf02 p.15 ; manuel_cf02 p.5,texte
+Q06,À quelle température extérieure le bypass du récupérateur de la CTA-02 s'ouvre-t-il ?,,tech_cta_02,proc_bypass_recuperateur_cta02 p.1 ; manuel_cta02 p.11,texte
+Q07,Quelles sont les dernières interventions sur CF-02 et quel ticket est encore ouvert ?,,tech_froid_01,historique_cf02 p.3 ; historique_cf02 p.1 ; historique_cf02 p.2,texte
+Q08,Quels équipements de protection porter en cas de fuite de R452A ?,,resp_maint_01,fiche_securite_r452a p.1 ; fiche_securite_r452a p.2,texte
+Q09,Schéma frigorifique de CF-01 avec le détendeur et le condenseur,,tech_froid_01,schema_frigorifique_cf01 p.1 ; manuel_cf01 p.14,texte
+Q10,Schéma aéraulique de la CTA double flux avec son récupérateur,,tech_cta_02,schema_aeraulique_cta02 p.1 ; manuel_cta02 p.17 ; manuel_cta02 p.10,texte
+Q11,Que signifie ce code affiché sur le régulateur ?,photos/q_fnr300_e1_cf02.jpg,tech_froid_02,codes_alarme_fnr300 p.1 ; manuel_regulateur_fnr300 p.10 ; manuel_cf02 p.13 ; proc_remplacement_sonde_fnr300 p.1 ; manuel_regulateur_fnr300 p.4 ; manuel_cf02 p.7,photo
+Q12,Que veut dire ce message sur l'écran de la centrale ?,photos/q_amc500_e1_cta01.jpg,tech_cta_01,codes_alarme_amc500 p.1 ; manuel_regulateur_amc500 p.10 ; proc_controle_ventilateur_ec p.1 ; manuel_cta01 p.12 ; manuel_regulateur_amc500 p.4 ; manuel_cta01 p.6,photo
+Q13,Le voyant orange ANTIGIVRE est allumé : que se passe-t-il ?,photos/q_amc500_antigivre_cta02.jpg,tech_cta_02,manuel_cta02 p.16 ; proc_bypass_recuperateur_cta02 p.1 ; proc_bypass_recuperateur_cta02 p.2 ; manuel_cta02 p.11 ; manuel_regulateur_amc500 p.4,photo
+Q14,Le voyant orange DEF est allumé : est-ce normal ?,photos/q_fnr300_def_cf01.jpg,tech_froid_01,manuel_cf01 p.9 ; manuel_regulateur_fnr300 p.9 ; manuel_regulateur_fnr300 p.4 ; codes_alarme_fnr300 p.2 ; manuel_cf01 p.6,photo
+Q15,Que signifie l'alarme HA affichée ?,photos/q_amc500_ha_cta01.jpg,resp_maint_01,manuel_cta01 p.13 ; manuel_cta01 p.12 ; codes_alarme_amc500 p.1,ambigu
+Q16,Que signifie le code E1 ?,,resp_maint_01,codes_alarme_fnr300 p.1 ; codes_alarme_amc500 p.1 ; manuel_regulateur_fnr300 p.10 ; manuel_regulateur_amc500 p.10 ; proc_controle_ventilateur_ec p.1 ; proc_remplacement_sonde_fnr300 p.1,ambigu
+Q17,Le voyant rouge clignote avec HA : quelle procédure appliquer ?,photos/q_fnr300_ha_cf02.jpg,resp_maint_01,manuel_cf02 p.14 ; manuel_cf02 p.13 ; codes_alarme_fnr300 p.1,ambigu
+Q18,Quelle est la température de fin de dégivrage de la chambre froide CF-02 ?,,tech_froid_01,proc_degivrage_cf02_v2 p.3 ; proc_degivrage_cf02_v2 p.2 ; manuel_cf02 p.10,contradictoire
+Q19,Quel est le seuil d'alarme du filtre F7 de la CTA-01 ?,,tech_froid_01,aucun (accès refusé),acces
+Q20,Note de service : à quelle adresse envoyer les rapports d'intervention des CTA ?,,tech_cta_01,aucun (accès refusé),acces

@@ -103,7 +103,8 @@ maintidoc/
 │   ├── table_reference.md         # référentiel des équipements et des codes (livrable 1)
 │   ├── diagrammes/                # sources Mermaid
 │   └── veille/                    # veille_rag.md, sources_veille.csv
-└── corpus/                        # 40 documents, inventaire.csv, prompts_corpus.md (livrable 1)
+├── corpus/                        # 40 documents, inventaire.csv, prompts_corpus.md (livrable 1)
+└── livrables/                     # rendus tels que déposés : Livrable_1/ (ZIP L1), Livrable_2/ (ZIP L2)
 ```
 
 Aucun secret n'est versionné. Les mots de passe locaux se trouvent dans `.env`, qui est exclu par `.gitignore`.
