@@ -10,7 +10,7 @@ from pathlib import Path
 EQUIPE = "FARIH-RAIS"
 ROOT = Path(__file__).resolve().parent.parent
 NOM = f"L1_MaintiDoc_{EQUIPE}"
-OUT = ROOT / "livrables" / "Livrable_1" / NOM
+OUT = ROOT / "Livrable_1" / NOM
 CORPUS_OUT = OUT / f"{NOM}_Corpus"
 
 

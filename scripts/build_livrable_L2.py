@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 NOM = "L2_MaintiDoc_FARIH-RAIS"
-OUT = ROOT / "livrables" / "Livrable_2" / NOM
+OUT = ROOT / "Livrable_2" / NOM
 RES = OUT / f"{NOM}_Resultats"
 BUILD = ROOT / "docs" / "rapport" / "build"
 URL_DEPOT, TAG = "https://github.com/raisyasser7/maintidoc", "v0.2-L2"

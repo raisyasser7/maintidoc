@@ -37,5 +37,5 @@ data/
 .pytest_cache/
 
 # Documents de l'enseignante (consignes, cahier des charges) : non publiés
-livrables/**/*Consignes*.pdf
-livrables/**/Rappel_*.pdf
+Livrable_*/**/*Consignes*.pdf
+Livrable_*/**/Rappel_*.pdf
