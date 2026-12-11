@@ -1,0 +1,25 @@
+flowchart TB
+  U(["Technicien / responsable"]) -->|question + photo| UI["Interface web<br/>Streamlit"]
+  UI -->|requête HTTPS + jeton| API["API FastAPI<br/>authentification"]
+  API -->|identité + groupes| ORCH["Orchestrateur LangGraph<br/>état, budgets, boucles"]
+  ORCH -->|photo + question| VLM["VLM Qwen2.5-VL-7B<br/>analyse visuelle et rédaction"]
+  ORCH -->|requête + filtre groupes| RAG["RAG multimodal LangChain<br/>texte BGE-M3 + images CLIP<br/>fusion RRF + reranker"]
+  RAG <-->|vecteurs + métadonnées| QD[("Qdrant")]
+  RAG -->|extraits + images autorisés| ORCH
+  ORCH -->|outil + paramètres| MCPC["Client MCP"]
+  MCPC <-->|JSON-RPC| MCPS["Serveur MCP maintenance<br/>historique, tickets"]
+  MCPS <--> PG[("PostgreSQL<br/>métadonnées, tickets, approbations")]
+  ORCH -->|réponse brouillon + sources| CHK["Vérification citations<br/>et schéma Pydantic"]
+  CHK -->|réponse sourcée / clarification / brouillon ticket| API
+  ING["Ingestion<br/>PyMuPDF + OCR"] -->|passages, figures, métadonnées| QD
+  ING -->|fichiers originaux| MINIO[("MinIO")]
+  ING --> PG
+  ORCH -.->|traces, versions| ML[("MLflow")]
+  C1{{"C1 auth"}} -.- API
+  C2{{"C2 filtre groupes avant recherche"}} -.- RAG
+  C3{{"C3 contrôle à l'affichage"}} -.- UI
+  C4{{"C4 citations vérifiées"}} -.- CHK
+  C5{{"C5 autorisation à chaque appel"}} -.- MCPS
+  C6{{"C6 approbation humaine + idempotence"}} -.- MCPS
+  classDef ctrl fill:#fde2e2,stroke:#c0392b,color:#7b1d1d;
+  class C1,C2,C3,C4,C5,C6 ctrl;

@@ -1,0 +1,16 @@
+flowchart LR
+  A["inventaire.csv<br/>+ fichiers corpus"] --> B{"Format ?"}
+  B -->|pdf_texte| C["Extraction PyMuPDF<br/>texte, tableaux, images"]
+  B -->|pdf_scanne| D["OCR local<br/>texte + position"]
+  B -->|image| E["Image entière<br/>+ légende inventaire"]
+  D --> C
+  C --> F["Découpage<br/>passages, tableaux, figures, pages"]
+  E --> F
+  F --> G["Métadonnées<br/>document_id, version, page, element_id,<br/>famille, equipement_id, groupes"]
+  G --> H["Embeddings texte BGE-M3"]
+  G --> I["Embeddings image CLIP multilingue"]
+  H --> J[("Qdrant")]
+  I --> J
+  A --> K[("MinIO : originaux")]
+  G --> L[("PostgreSQL : registre")]
+  G -. "contrôle : chaque fichier est dans l'inventaire" .-> A

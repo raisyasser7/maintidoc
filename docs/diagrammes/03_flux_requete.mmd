@@ -1,0 +1,31 @@
+sequenceDiagram
+  autonumber
+  actor T as Technicien (tech_froid_01)
+  participant UI as Streamlit
+  participant API as FastAPI
+  participant G as LangGraph
+  participant V as VLM
+  participant R as RAG (Qdrant)
+  participant M as Serveur MCP
+  participant C as Vérif. citations
+  T->>UI: photo afficheur + « que signifie ce code ? »
+  UI->>API: requête + jeton
+  API->>API: C1 identité, groupes = techniciens_froid
+  API->>G: question, image, groupes
+  G->>V: décrire la photo (code, voyants, plaque)
+  V-->>G: HA, ALARM rouge clignotant, plaque CF-01
+  G->>R: recherche texte + image, filtre groupes (C2)
+  R-->>G: manuel_cf01 p.13, tableau 12.1 p.12
+  opt historique utile
+    G->>M: get_equipment_history(CF-01) (C5)
+    M-->>G: interventions INT-CF01-...
+  end
+  G->>V: rédiger avec extraits + image
+  V-->>G: réponse JSON + citations
+  G->>C: chaque citation existe, est autorisée, soutient l'affirmation (C4)
+  alt preuves suffisantes
+    C-->>API: status = answered
+  else photo illisible ou sources absentes
+    C-->>API: status = needs_clarification
+  end
+  API-->>UI: réponse sourcée (C3 contrôle à l'affichage)

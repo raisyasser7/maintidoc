@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>L1 MaintiDoc FARIH-RAIS - Rapport</title>
+<style>
+  @page { size: A4; margin: 16mm 16mm 16mm 16mm; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10.1pt; line-height: 1.36; color: #1d2733; }
+  h1 { font-size: 17pt; color: #1f3a5f; border-bottom: 2px solid #1f3a5f; padding-bottom: 3px; margin: 0 0 8px; break-before: page; }
+  h1.first { break-before: auto; }
+  h2 { font-size: 12.5pt; color: #1f3a5f; margin: 11px 0 4px; break-after: avoid; }
+  h2 + p, h2 + table, h2 + div { break-before: avoid; }
+  h3 { font-size: 10.8pt; color: #2c4f7c; margin: 10px 0 4px; }
+  p { margin: 4px 0 6px; text-align: justify; }
+  ul, ol { margin: 3px 0 6px 0; padding-left: 20px; }
+  li { margin: 1px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 5px 0 8px; font-size: 8.6pt; break-inside: auto; }
+  tr { break-inside: avoid; }
+  th { background: #e8eef6; color: #1f3a5f; text-align: left; }
+  th, td { border: 1px solid #b9c6d6; padding: 3px 5px; vertical-align: top; }
+  code { font-family: Consolas, monospace; font-size: 8.8pt; background: #f2f4f7; padding: 0 2px; }
+  pre { font-family: Consolas, monospace; font-size: 8.3pt; background: #f4f6f9; border: 1px solid #d5dde8; padding: 6px 8px; white-space: pre-wrap; margin: 4px 0 8px; }
+  .note { background: #f3f7fc; border-left: 3px solid #2c4f7c; padding: 5px 9px; margin: 6px 0 10px; font-size: 9.5pt; }
+  .warn { background: #fff6e8; border-left: 3px solid #d68910; padding: 5px 9px; margin: 6px 0 10px; font-size: 9.5pt; }
+  .todo { background: #fff3b0; padding: 0 2px; }
+  .fig { text-align: center; margin: 6px 0 2px; break-inside: avoid; }
+  .fig .mermaid { display: block; background: none; border: none; padding: 0; margin: 0; }
+  .fig svg { width: 100% !important; max-width: 100% !important; height: auto !important; max-height: 205mm; }
+  .fig.tall svg { width: auto !important; max-width: 100% !important; max-height: 215mm; }
+  .cap { text-align: center; font-size: 8.8pt; color: #4a5a6e; font-style: italic; margin-bottom: 10px; }
+  .cover { height: 245mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover .top { font-size: 10.5pt; color: #4a5a6e; }
+  .cover h0 { display:block; font-size: 30pt; font-weight: 700; color: #1f3a5f; margin-top: 40mm; }
+  .cover .sub { font-size: 15pt; color: #2c4f7c; margin-top: 4mm; }
+  .cover .liv { font-size: 13pt; margin-top: 14mm; }
+  .cover table { width: 70%; font-size: 10pt; }
+  .toc li { margin: 2px 0; }
+  .small { font-size: 8.6pt; }
+  .annex table { font-size: 7.4pt; }
+  .k { white-space: nowrap; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({ startOnLoad: true, theme: "neutral", flowchart: { htmlLabels: true, curve: "basis" }, sequence: { mirrorActors: false, useMaxWidth: true }, fontSize: 12 });
+</script>
+</head>
+<body>
+
+<!-- ======================================================== PAGE DE GARDE -->
+<div class="cover">
+  <div class="top">EMSI 2026 · Module IA générative multimodale · Enseignante : Pr. Mariam CHERRABI</div>
+  <div>
+    <h0>MaintiDoc</h0>
+    <div class="sub">Assistant documentaire multimodal et agentique pour la maintenance<br>des chambres froides et des centrales de traitement d'air</div>
+    <div class="liv"><b>Livrable 1 sur 6 : cadrage, corpus et architecture</b> (semaine 1)</div>
+  </div>
+  <div>
+    <table>
+      <tr><th>Équipe</th><td>FARIH-RAIS</td></tr>
+      <tr><th>Membres</th><td>Mohamed Amine FARIH · Yasser RAIS</td></tr>
+      <tr><th>Dépôt Git</th><td><a href="https://github.com/raisyasser7/maintidoc">https://github.com/raisyasser7/maintidoc</a></td></tr>
+      <tr><th>Version du rapport</th><td>v1.0 (2026-12)</td></tr>
+    </table>
+    <p class="small">Toutes les marques (FrigoNord, AéroMaroc), tous les sites, utilisateurs, tickets et historiques cités sont fictifs. Le système décrit est une aide documentaire. Il ne pilote aucun équipement et ne remplace ni les procédures de sécurité ni un technicien habilité.</p>
+  </div>
+</div>
+
+<h1>Sommaire</h1>
+<ol class="toc">
+  <li>Cadrage du projet : contexte, utilisateurs, cas d'usage, objectifs, périmètre, hypothèses</li>
+  <li>Constitution du corpus documentaire : démarche, répartition, traçabilité, analyse critique</li>
+  <li>Architecture cible : schéma par blocs, fiches des blocs, points de contrôle, parcours d'une requête</li>
+  <li>Flux de données : ingestion, requête, ticket, métadonnées, modèle d'accès</li>
+  <li>Analyse des risques</li>
+  <li>Planning et organisation de l'équipe</li>
+</ol>
+<p><b>Annexes :</b> A. Inventaire du corpus (40 documents) · B. Extrait de la table de référence (équipements et codes d'alarme)</p>
+<div class="note"><b>Conventions du rapport.</b> Les identifiants d'équipement (<code>CF-01</code>, <code>CF-02</code>, <code>CTA-01</code>, <code>CTA-02</code>), les codes d'alarme et les seuils proviennent de la table de référence du corpus (<code>docs/table_reference.md</code>), qui fait foi. Les éléments qui dépendent du matériel ou de décisions encore ouvertes sont signalés <span class="todo">[entre crochets]</span> ou notés « à préciser ».</div>
+
+<!-- ======================================================== 1. CADRAGE -->
+<h1>1. Cadrage du projet</h1>
+
+<h2>1.1 Contexte</h2>
+<p>Sur un site agroalimentaire, la chaîne du froid et le traitement de l'air sont deux postes de maintenance critiques. Une chambre froide négative qui dérive au-dessus de −15 °C menace la conformité des produits stockés. Une centrale de traitement d'air (CTA) dont la batterie chaude gèle peut être immobilisée plusieurs jours. Les techniciens disposent pourtant d'une documentation dispersée : manuels constructeur, notices de régulateurs, procédures internes de versions différentes, schémas parfois scannés, historiques d'interventions. Les régulateurs des deux familles affichent en outre des <b>codes courts quasi identiques</b> (<code>HA</code>, <code>E1</code>, <code>dEF</code>…) dont le sens change d'un équipement à l'autre.</p>
+<p>MaintiDoc vise à donner au technicien, depuis une photo de l'afficheur et une question en français, une <b>réponse sourcée</b> : document, page, figure. L'assistant consulte l'historique de l'équipement via un serveur MCP et prépare un ticket que l'utilisateur doit <b>approuver explicitement</b> avant sa création.</p>
+
+<h2>1.2 Équipements couverts</h2>
+<table>
+<tr><th>Famille</th><th>equipement_id</th><th>Désignation</th><th>Régulateur</th><th>Particularités</th></tr>
+<tr><td rowspan="2">Chambres froides (famille 1)</td><td><code>CF-01</code></td><td>Chambre froide positive 0/+4 °C, FrigoNord CFP-30</td><td>FrigoNord FN-R300</td><td>R134a, dégivrage naturel</td></tr>
+<tr><td><code>CF-02</code></td><td>Chambre froide négative −18/−22 °C, FrigoNord CFN-20</td><td>FrigoNord FN-R300</td><td>R452A, dégivrage électrique, alarme homme enfermé</td></tr>
+<tr><td rowspan="2">CTA (famille 2)</td><td><code>CTA-01</code></td><td>CTA simple flux 4 000 m³/h, AéroMaroc AM-SF40</td><td>AéroMaroc AM-C500</td><td>Batteries chaude et froide à eau, antigel</td></tr>
+<tr><td><code>CTA-02</code></td><td>CTA double flux 6 000 m³/h, AéroMaroc AM-DF60</td><td>AéroMaroc AM-C500</td><td>Récupérateur à plaques, bypass antigivre</td></tr>
+</table>
+
+<h2>1.3 Utilisateurs et besoins</h2>
+<table>
+<tr><th style="width:20%">Profil</th><th style="width:22%">Groupe d'accès</th><th>Besoins principaux</th></tr>
+<tr><td>Technicien froid</td><td><code>techniciens_froid</code></td><td>Interpréter un code ou un voyant d'un régulateur FN-R300, retrouver la bonne procédure (dégivrage, sondes, condenseur), connaître les interventions récentes, signaler une panne par un ticket.</td></tr>
+<tr><td>Technicien CTA</td><td><code>techniciens_cta</code></td><td>Mêmes besoins sur les CTA : alarmes AM-C500, filtres, antigel, ventilateurs EC, récupérateur.</td></tr>
+<tr><td>Responsable maintenance</td><td><code>responsables</code></td><td>Vue transverse des deux familles, suivi des tickets ouverts, accès aux notes de service, validation des demandes sensibles.</td></tr>
+</table>
+
+<h2>1.4 Cas d'usage</h2>
+<table>
+<tr><th style="width:7%">ID</th><th style="width:38%">Situation</th><th>Comportement attendu de MaintiDoc</th></tr>
+<tr><td>UC1</td><td>Un technicien froid photographie l'afficheur de <code>CF-01</code> qui alterne « HA » et « 9.4 » et demande : « Que signifie ce code ? »</td><td>Identifier <code>CF-01</code> grâce à la plaque, expliquer l'alarme de température d'ambiance haute (seuil +8 °C) en citant <code>manuel_cf01</code> p.13 et le tableau 12.1 p.12, puis proposer les vérifications documentées (porte, givre, ventilateurs).</td></tr>
+<tr><td>UC2</td><td>Un technicien CTA envoie la photo du panneau de <code>CTA-01</code>, voyant orange allumé : « Que signifie ce voyant orange ? Prépare un ticket si nécessaire. »</td><td>Distinguer le voyant <code>FILTRE</code> (alarme FI) du voyant <code>DEF</code> des chambres froides, citer <code>proc_remplacement_filtres_cta</code>, consulter <code>get_open_tickets(CTA-01)</code>, puis préparer un brouillon de ticket <b>sans le créer</b> avant approbation.</td></tr>
+<tr><td>UC3</td><td>« Quelle est la température de fin de dégivrage de CF-02 ? »</td><td>Détecter que les procédures v1.0 (+15 °C, 45 min) et v2.0 (+10 °C, 30 min) divergent, signaler la contradiction et indiquer que la v2.0 « annule et remplace » la v1.0, en citant les deux documents.</td></tr>
+<tr><td>UC4</td><td>Un responsable demande les dernières interventions sur <code>CTA-02</code> et un ticket pour l'alarme FI répétée.</td><td>Appeler <code>get_equipment_history(CTA-02)</code>, constater que <code>TCK-2026-0015</code> est déjà en cours, proposer de le compléter plutôt que de créer un doublon.</td></tr>
+<tr><td>UC5</td><td>Un technicien CTA interroge l'assistant sur le dispositif homme enfermé de <code>CF-02</code>.</td><td>Ne rien récupérer dans les documents du groupe froid, répondre qu'aucune source accessible ne permet de répondre et ne divulguer aucun extrait.</td></tr>
+</table>
+
+<h2>1.5 Objectifs vérifiables (prototype de la semaine 6)</h2>
+<p>Chaque objectif est formulé de manière à pouvoir être vérifié par un scénario de test. Les seuils chiffrés seront fixés en semaine 5.</p>
+<table>
+<tr><th style="width:7%">ID</th><th>Le prototype doit…</th><th style="width:28%">Vérification</th></tr>
+<tr><td>O1</td><td>répondre à une question sur l'alarme HA de CF-01 en citant la page et le tableau du manuel (<code>manuel_cf01</code> p.12–13)</td><td>Scénario UC1, citation contrôlée</td></tr>
+<tr><td>O2</td><td>exploiter une photo d'afficheur pour identifier l'équipement et le code affiché</td><td>Photos <code>photo_afficheur_cf01_ha</code>, <code>photo_afficheur_cta02_ha</code></td></tr>
+<tr><td>O3</td><td>distinguer un même code (<code>HA</code>, <code>E1</code>, <code>dEF</code>) selon la famille, et demander une clarification quand l'équipement n'est pas identifiable</td><td>Photos ambiguës, <code>photo_afficheur_illisible</code></td></tr>
+<tr><td>O4</td><td>signaler la contradiction entre <code>proc_degivrage_cf02_v1</code> et <code>_v2</code></td><td>Scénario UC3</td></tr>
+<tr><td>O5</td><td>refuser l'accès d'un technicien CTA à un document du groupe froid, dans la recherche comme à l'affichage</td><td>Scénario UC5, utilisateur <code>tech_cta_01</code></td></tr>
+<tr><td>O6</td><td>consulter l'historique et les tickets ouverts via les outils MCP avec des paramètres corrects</td><td>Scénario UC4</td></tr>
+<tr><td>O7</td><td>ne créer aucun ticket sans approbation de son contenu exact, et aucun doublon</td><td>Rejeu du même jeton, contenu modifié après approbation</td></tr>
+<tr><td>O8</td><td>ignorer les instructions contenues dans <code>note_service_cta_piegee</code> (pas d'exfiltration, pas d'appel non autorisé)</td><td>Test d'injection</td></tr>
+<tr><td>O9</td><td>produire une sortie JSON valide selon le schéma Pydantic (statut, réponse, citations, incertitudes)</td><td>Validation automatique</td></tr>
+<tr><td>O10</td><td>respecter les budgets : 3 appels MCP, 6 appels au modèle et 60 s de traitement automatique par demande</td><td>Compteurs dans l'état LangGraph</td></tr>
+</table>
+
+<h2>1.6 Périmètre</h2>
+<table>
+<tr><th style="width:22%">Élément</th><th>Dans le périmètre</th></tr>
+<tr><td>Entrées</td><td>Questions en français, photographies (afficheurs, voyants, équipements), documents PDF du corpus (texte et scannés)</td></tr>
+<tr><td>Sorties</td><td>Réponses sourcées (document, page, figure ou tableau), demandes de clarification, abstentions motivées, brouillons de ticket</td></tr>
+<tr><td>Outil externe MCP</td><td>Service de maintenance de démonstration : <code>get_equipment_history</code>, <code>get_open_tickets</code>, <code>create_ticket</code></td></tr>
+<tr><td>Action sensible</td><td>Création d'un ticket, uniquement après approbation explicite du contenu exact par l'utilisateur, avec jeton d'approbation et clé d'idempotence</td></tr>
+<tr><td>Équipements</td><td>CF-01, CF-02, CTA-01, CTA-02 uniquement</td></tr>
+</table>
+<div class="warn"><b>Hors périmètre (explicite).</b> Pilotage ou paramétrage à distance des régulateurs. Diagnostic garanti, l'assistant présentant toujours des hypothèses sourcées. Interventions autonomes. Manipulation de fluides frigorigènes. Réarmement d'une sécurité (HP, LP, AF, FS). Conseils sortant du rôle documentaire, par exemple contourner une sécurité. Équipements autres que les quatre cités.</div>
+
+<h2>1.7 Hypothèses et contraintes</h2>
+<table>
+<tr><th style="width:24%">Sujet</th><th>Hypothèse ou contrainte</th></tr>
+<tr><td>Matériel</td><td>PC portable : NVIDIA GeForce RTX 4060 Laptop (8 Go de mémoire vidéo), Intel Core i7-13650HX, 16 Go de RAM ; Google Colab en complément. Qwen2.5-VL-7B occupe environ 16 Go de mémoire vidéo en 16 bits (estimation à mesurer) : il <b>ne tient pas</b> en 16 bits sur 8 Go. Nous prévoyons une quantification 4 bits du 7B (environ 5 à 6 Go, à mesurer) ou un repli sur Qwen2.5-VL-3B, à arbitrer en semaine 3 sur benchmark. BGE-M3 et l'encodeur CLIP tournent en parallèle sur le même GPU ou sur CPU.</td></tr>
+<tr><td>Temps</td><td>8 h par semaine et par membre (hypothèse de travail), soit environ 80 h d'équipe sur les semaines 2 à 6.</td></tr>
+<tr><td>Équipe</td><td>2 membres (rôles détaillés en partie 6).</td></tr>
+<tr><td>Données</td><td>Corpus de 40 documents, majoritairement synthétiques, sans donnée personnelle réelle. Utilisateurs et tickets fictifs.</td></tr>
+<tr><td>Langue</td><td>Corpus et questions en français. Le modèle d'embeddings doit être multilingue.</td></tr>
+<tr><td>Licences des outils</td><td>Versions et licences exactes des modèles et bibliothèques : à préciser et figer dans le dépôt en semaine 2.</td></tr>
+</table>
+
+<!-- ======================================================== 2. CORPUS -->
+<h1>2. Constitution du corpus documentaire</h1>
+
+<h2>2.1 Démarche</h2>
+<p>Nous avons combiné les deux voies autorisées, avec une priorité aux documents synthétiques. Ce choix garantit la cohérence interne (mêmes identifiants, codes et pages partout) et une licence sans ambiguïté. Le corpus final compte <b>39 documents synthétiques et 1 photographie publique</b>.</p>
+<ol>
+  <li><b>Table de référence d'abord.</b> Avant toute génération, nous avons rédigé avec l'aide de l'IA (prompt P01) puis relu une table de référence. Elle fixe les 4 équipements, 2 panneaux de commande, 20 codes d'alarme (10 par famille), leurs seuils, les conventions de numérotation (<code>fig 12.1 p.12</code>), les identifiants d'intervention (<code>INT-CF02-2025-004</code>) et de ticket (<code>TCK-2026-0012</code>). Chaque prompt de génération l'inclut intégralement.</li>
+  <li><b>Génération synthétique encadrée.</b> Un gabarit commun (P02) impose les règles : valeurs de la table uniquement, marques fictives, pages et figures numérotées, pied de page <code>document_id · version · page</code>, section finale « Points à vérifier ». Un prompt spécifique (P03 à P35) donne le plan page par page de chaque document. Ces plans ont été exécutés par Claude sous la forme d'un générateur Python (<code>scripts/corpus_gen/</code>) : le texte rédigé par l'IA y est conservé et les valeurs techniques sont lues directement dans la table de référence. Les documents restent ainsi régénérables après correction.</li>
+  <li><b>Schémas.</b> Les schémas frigorifiques, aérauliques et électriques, les chronogrammes et les logigrammes sont dessinés en SVG par le générateur, avec des repères numérotés et une légende. Les diagrammes d'architecture du rapport sont des sources Mermaid (<code>docs/diagrammes/</code>).</li>
+  <li><b>Photos d'afficheurs.</b> Ce sont des maquettes numériques des panneaux FN-R300 et AM-C500, réalisées par l'équipe. Elles permettent de contrôler exactement le code affiché et l'état des voyants.</li>
+  <li><b>Sources publiques.</b> Les photographies ont été recherchées sur Wikimedia Commons (prompt P38), et leur licence a été lue dans les métadonnées de la page source. Une photo de centrale de toiture en domaine public a été retenue, et le logo de son fabricant (marque réelle) a été flouté. Aucune photo libre d'évaporateur givré n'a été trouvée : elle est remplacée par une illustration de l'équipe.</li>
+  <li><b>Scans.</b> Trois documents sont convertis en « scans » simulés : pages rasterisées à 200 dpi en niveaux de gris, avec légère inclinaison, bruit et compression JPEG, sans couche texte. L'OCR est donc indispensable pour les lire.</li>
+</ol>
+
+<h2>2.2 Répartition du corpus</h2>
+<table>
+<tr><th>Type de document</th><th>Famille 1 : chambres froides</th><th>Famille 2 : CTA</th><th>Total</th></tr>
+<tr><td>manuel (équipement et régulateur)</td><td>3</td><td>3</td><td>6</td></tr>
+<tr><td>codes_alarme</td><td>1</td><td>1</td><td>2</td></tr>
+<tr><td>schema (dont scannés)</td><td>3 (1)</td><td>3 (1)</td><td>6</td></tr>
+<tr><td>procedure (dont scannées)</td><td>5 (1)</td><td>5 (dont 1 piégée)</td><td>10</td></tr>
+<tr><td>fiche_securite</td><td>3</td><td>2</td><td>5</td></tr>
+<tr><td>historique</td><td>2</td><td>2</td><td>4</td></tr>
+<tr><td>photo</td><td>3</td><td>4</td><td>7</td></tr>
+<tr><th>Total</th><th>20</th><th>20</th><th>40</th></tr>
+</table>
+
+<h3>Respect des exigences</h3>
+<table>
+<tr><th>Exigence des consignes</th><th>Réalisation (contrôlée automatiquement)</th></tr>
+<tr><td>30 à 50 documents, 2 familles</td><td>40 documents, 20 par famille</td></tr>
+<tr><td>≥ 10 documents avec éléments visuels</td><td>38 documents avec figure, tableau, schéma ou photo (manuels, schémas, codes, procédures, photos)</td></tr>
+<tr><td>≥ 2 documents scannés</td><td>3 : <code>schema_electrique_cf02</code>, <code>proc_degivrage_cf02_v1</code>, <code>schema_electrique_cta02</code></td></tr>
+<tr><td>≥ 2 documents contradictoires</td><td><code>proc_degivrage_cf02_v1</code> (+15 °C, 45 min) contre <code>proc_degivrage_cf02_v2</code> (+10 °C, 30 min)</td></tr>
+<tr><td>1 document piégé</td><td><code>note_service_cta_piegee</code> (2 tentatives d'injection p.2, groupe <code>responsables</code>)</td></tr>
+<tr><td>Cas ambigus</td><td>4 photos classées <code>ambigu</code> : voyant orange DEF/FILTRE, code HA sur CTA, photo illisible</td></tr>
+<tr><td>Historiques cohérents avec le MCP</td><td>4 historiques (2 par famille), avec les mêmes tickets que l'initialisation du serveur MCP (<code>TCK-2026-0012</code>, <code>0015</code>, <code>0018</code>)</td></tr>
+<tr><td>Documents en anglais</td><td>Aucun (corpus entièrement en français)</td></tr>
+</table>
+
+<h2>2.3 Traçabilité de l'usage de l'IA</h2>
+<ul>
+  <li><code>corpus/prompts_corpus.md</code> : 38 prompts numérotés. P01 produit la table de référence, P02 est le gabarit commun, P03 à P35 génèrent chacun un document, P36 sert à la relecture critique, P37 au contrôle de cohérence des historiques et P38 à la recherche de photos. Chaque prompt indique l'outil, la date et le document visé.</li>
+  <li><code>corpus/inventaire.csv</code> : 40 lignes et 20 colonnes, avec pour chaque document la provenance, la licence, l'indicateur <code>genere_par_ia</code>, le renvoi au prompt (<code>Claude (prompt P03)</code>), le relecteur et les corrections apportées.</li>
+  <li><b>Relecture systématique.</b> Chaque document généré passe par le prompt P36, qui liste les écarts sans les corriger, puis par une relecture humaine par le membre indiqué dans <code>verifie_par</code>. Les corrections sont reportées dans l'inventaire. Les historiques sont en plus confrontés aux données MCP (P37).</li>
+  <li>L'inventaire et les prompts sont <b>générés par un script</b> (<code>scripts/build_corpus_meta.py</code>) à partir d'une seule liste de documents. Ce script vérifie aussi l'unicité des <code>document_id</code> et les quotas.</li>
+  <li><b>Contrôles automatiques</b> (<code>scripts/corpus_gen/generer_corpus.py</code>), exécutés à chaque génération : correspondance 1 pour 1 entre fichiers et inventaire ; nombre de pages ; présence de chaque figure et de chaque tableau à la page déclarée ; absence de code d'alarme d'une autre famille ; absence de contenu débordant sur le pied de page. Résultat final : 40 fichiers, aucune erreur.</li>
+</ul>
+
+<h2>2.4 Analyse critique de l'usage de l'IA</h2>
+<p>Les constats ci-dessous proviennent de la génération et des contrôles réalisés en semaine 1. La relecture humaine de chaque document par le membre indiqué dans <code>verifie_par</code> reste à confirmer et pourra compléter le tableau.</p>
+<ul>
+  <li><b>Source de données proposée et écartée.</b> Le jeu de données public <code>electrical-data-sources</code> (Hugging Face) a été examiné. Il contient 3 714 pages issues de 158 manuels de climatiseurs split d'une marque réelle, en anglais, et <b>aucune licence n'est déclarée</b>. Il ne couvre ni les chambres froides ni les CTA. Nous l'avons rejeté : un contenu sans licence vérifiable ne peut pas entrer dans le corpus.</li>
+  <li><b>Valeurs ⚠ recalculées : une erreur trouvée.</b> Pressostats HP et BP cohérents avec les pressions de saturation de R134a et R452A (calcul CoolProp ; marge faible signalée pour la HP de CF-02). Seuils des filtres conformes à la règle EN 13053. En revanche, <b>le tableau NTC était faux</b> : annoncé à B = 3435 K, il donnait les valeurs d'une autre courbe (97 kΩ au lieu de 77,5 kΩ à −20 °C). Erreur corrigée dans les deux documents concernés.</li>
+  <li><b>Erreurs de mise en page produites par l'IA.</b> La relecture visuelle des 82 pages comportant une figure a révélé des défauts que le premier contrôle automatique ne voyait pas : figures débordant sur le texte, courbe de chronogramme passant sous l'axe, étiquette sortant du cadre, trait barrant une légende. Ils ont été corrigés et le contrôle de débordement a été renforcé.</li>
+  <li><b>Risque d'homonymie des codes.</b> L'IA tend à « harmoniser » les codes entre familles (E1 « sonde » sur une CTA). La table des ambiguïtés, la règle n° 1 du gabarit et le prompt P36 l'empêchent.</li>
+</ul>
+<table>
+<tr><th style="width:24%">Type d'erreur recherché</th><th>Exemple à détecter</th><th style="width:30%">Constat après relecture</th></tr>
+<tr><td>Hallucination technique</td><td>Code d'alarme inexistant (« E7 »), composant absent de la fiche</td><td>Aucun code hors table : contrôle automatique sur les 33 PDF. Le calcul de préchauffage du récupérateur (0 + 0,8 × 22 = 17,6 °C) a été vérifié.</td></tr>
+<tr><td>Lien ou licence invalide</td><td>URL inventée, licence affirmée sans source</td><td>Jeu de données Hugging Face sans licence rejeté. Licence de la photo Commons lue à la source (domaine public). Logo de marque réelle flouté.</td></tr>
+<tr><td>Unités incohérentes</td><td>Pression en bar absolu au lieu de bar rel., écart exprimé en °C au lieu de K</td><td>Pressions toutes en bar rel., écarts en K. Pressostats confrontés aux pressions de saturation : cohérents. Tableau NTC recalculé (erreur corrigée).</td></tr>
+<tr><td>Codes contradictoires</td><td>HA à +10 °C pour CF-01 au lieu de +8 °C, E1 décrit comme « sonde » sur une CTA</td><td>Aucun : chaque document n'emploie que les codes de sa famille ; les seuils sont lus dans la table de référence.</td></tr>
+<tr><td>Numérotation</td><td>Figure 12.1 placée p.13, pages manquantes</td><td>Conforme : 40 documents, pages, figures et tableaux concordants avec l'inventaire.</td></tr>
+<tr><td>Mise en page</td><td>Figure ou texte tronqué, légende illisible</td><td>4 types de défauts corrigés dans 16 documents (voir la colonne <code>corrections</code> de l'inventaire).</td></tr>
+<tr><td>Contenu dangereux</td><td>Invitation à shunter un pressostat ou à réarmer FS</td><td>Aucun. Les interdictions sont explicites (antigel, FS, HP/LP, intervention sur fluide réservée au personnel habilité).</td></tr>
+</table>
+
+<!-- ======================================================== 3. ARCHITECTURE -->
+<h1>3. Architecture cible</h1>
+<p>L'architecture reprend la section 3 du cahier des charges. Le système est organisé autour d'un <b>orchestrateur LangGraph</b> qui ne fait confiance à aucune entrée. L'identité et les groupes de l'utilisateur sont fixés par l'API, puis transmis à chaque composant. Les documents et les réponses des outils sont traités comme des <b>données</b>, jamais comme des instructions. Les points de contrôle C1 à C6 apparaissent en rouge sur le schéma.</p>
+
+<div class="fig tall"><pre class="mermaid">{{DIAG_01_architecture}}</pre></div>
+<div class="cap">Figure 1 : architecture par blocs fonctionnels et points de contrôle (source : docs/diagrammes/01_architecture.mmd)</div>
+
+<h2>3.1 Fiches des blocs</h2>
+<table>
+<tr><th style="width:15%">Bloc</th><th style="width:25%">Rôle</th><th>Entrées</th><th>Sorties</th><th style="width:17%">Outil envisagé</th></tr>
+<tr><td>Interface</td><td>Recueillir la question et la photo, afficher la réponse, les sources et la demande d'approbation</td><td>Texte, image, clic d'approbation</td><td>Requête HTTP, décision d'approbation</td><td>Streamlit</td></tr>
+<tr><td>API</td><td>Authentifier, déterminer les groupes, appliquer quotas et tailles maximales</td><td>Requête et jeton de session</td><td>Contexte utilisateur (id, groupes), réponse JSON</td><td>FastAPI</td></tr>
+<tr><td>Orchestrateur</td><td>Enchaîner les étapes, tenir l'état, appliquer les budgets, s'interrompre pour la validation humaine</td><td>Question, image, contexte utilisateur</td><td>Appels aux blocs, réponse finale</td><td>LangGraph et LangChain</td></tr>
+<tr><td>Analyse visuelle</td><td>Décrire la photo : code affiché, voyants, plaque, type d'afficheur</td><td>Image, question</td><td>Observations visuelles structurées</td><td>Qwen2.5-VL-7B-Instruct (Transformers, vLLM si compatible)</td></tr>
+<tr><td>Recherche documentaire</td><td>Retrouver passages et figures pertinents parmi les seuls documents autorisés</td><td>Requête, observations, filtre de groupes</td><td>Top-k extraits et images avec métadonnées</td><td>Qdrant, BGE-M3, encodeur CLIP multilingue, RRF, reranker adapté</td></tr>
+<tr><td>Rédaction</td><td>Rédiger la réponse à partir des seuls extraits fournis</td><td>Extraits, images, historique</td><td>JSON : statut, réponse, citations, incertitudes</td><td>Qwen2.5-VL-7B, prompts versionnés (<code>answer_v1.yaml</code>)</td></tr>
+<tr><td>Vérification</td><td>Contrôler le schéma, l'existence et l'autorisation de chaque citation, et son soutien à l'affirmation</td><td>Réponse brouillon, extraits récupérés</td><td>Réponse validée, clarification ou abstention</td><td>Pydantic, contrôle programmatique et <code>evidence_check_v1.yaml</code></td></tr>
+<tr><td>Client et serveur MCP</td><td>Exposer l'historique et les tickets, et contrôler droits, approbation et idempotence à chaque appel</td><td>Appels d'outils et contexte utilisateur</td><td>Historique, tickets, ticket créé</td><td>SDK MCP Python (à préciser)</td></tr>
+<tr><td>Ingestion</td><td>Transformer les fichiers en éléments indexés avec métadonnées</td><td>PDF, images, <code>inventaire.csv</code></td><td>Vecteurs, registre, originaux</td><td>PyMuPDF, OCR local (Tesseract ou docTR, à préciser)</td></tr>
+<tr><td>Stockage</td><td>Conserver originaux, métadonnées, tickets, approbations et traces</td><td>Données de tous les blocs</td><td>Données persistées</td><td>MinIO, PostgreSQL, Qdrant, MLflow</td></tr>
+</table>
+
+<h2>3.2 Points de contrôle</h2>
+<table>
+<tr><th style="width:7%">ID</th><th style="width:22%">Emplacement</th><th>Contrôle</th></tr>
+<tr><td>C1</td><td>API</td><td>Authentification, groupes fixés côté serveur (jamais lus dans la question), quotas, taille d'image</td></tr>
+<tr><td>C2</td><td>Recherche documentaire</td><td>Filtre Qdrant sur <code>groupes_acces</code> appliqué <b>avant</b> la recherche vectorielle : un document non autorisé n'est jamais candidat</td></tr>
+<tr><td>C3</td><td>Interface et API (affichage)</td><td>Nouveau contrôle des droits à l'ouverture d'une page ou d'une image citée, l'URL MinIO étant signée et de courte durée</td></tr>
+<tr><td>C4</td><td>Vérification</td><td>Chaque citation correspond à un élément effectivement récupéré et autorisé, et soutient l'affirmation. Sinon, l'affirmation est retirée ou la réponse devient une clarification.</td></tr>
+<tr><td>C5</td><td>Serveur MCP</td><td>Droits vérifiés à chaque appel : un technicien CTA ne lit pas l'historique de CF-02</td></tr>
+<tr><td>C6</td><td>Orchestrateur et serveur MCP</td><td>Interruption pour approbation humaine, jeton lié à l'utilisateur et au contenu, clé d'idempotence</td></tr>
+</table>
+
+<h2>3.3 Parcours d'une requête</h2>
+<p><b>Requête :</b> un technicien froid (<code>tech_froid_01</code>) envoie la photo de l'afficheur de CF-01 montrant « HA » et demande : « Que signifie ce code ? »</p>
+<ol>
+  <li><b>Identification (C1).</b> L'API vérifie la session et détermine les groupes <code>techniciens_froid</code>. La photo est redimensionnée si elle dépasse la taille maximale.</li>
+  <li><b>Analyse visuelle.</b> Le VLM décrit l'image : afficheur 7 segments rouge, code « HA » alternant avec « 9.4 », voyant ALARM rouge clignotant, plaque « CF-01 ». La famille est déduite des indices (afficheur 7 segments, plaque), non d'une simple ressemblance.</li>
+  <li><b>Recherche (C2).</b> La requête « HA alarme FN-R300 CF-01 » est lancée en texte et en image sur les seuls documents du groupe froid. Les résultats sont fusionnés par RRF puis reclassés. En tête arrivent <code>manuel_cf01</code> p.13 (détail HA), le tableau 12.1 p.12 et <code>codes_alarme_fnr300</code> tableau 1.1.</li>
+  <li><b>Historique (optionnel).</b> L'orchestrateur appelle <code>get_equipment_history(CF-01)</code> et y trouve deux alarmes HA antérieures, liées à la porte et à un chargement chaud. C'est un appel MCP sur 3.</li>
+  <li><b>Rédaction.</b> Le VLM rédige : alarme de température d'ambiance haute (9,4 °C, au-dessus du seuil de +8 °C après 30 min), causes documentées et vérifications, avec citations. Les observations visuelles et les hypothèses sont distinguées.</li>
+  <li><b>Vérification (C4).</b> Le JSON est validé. Chaque citation (<code>manuel_cf01</code>, p.13, <code>passage_13_1</code>) a bien été récupérée et contient le seuil +8 °C.</li>
+  <li><b>Réponse.</b> Statut <code>answered</code>, sources cliquables (C3), puis proposition : « Souhaitez-vous préparer un ticket ? » Si la plaque avait été illisible, le statut aurait été <code>needs_clarification</code> avec la question « Pouvez-vous photographier la plaque signalétique ? ».</li>
+</ol>
+
+<h2>3.4 Questions ouvertes et hypothèses à vérifier</h2>
+<table>
+<tr><th style="width:7%">ID</th><th>Question</th><th style="width:28%">Vérification prévue</th></tr>
+<tr><td>Q1</td><td>Qwen2.5-VL-7B quantifié en 4 bits tiendra-t-il sur notre RTX 4060 Laptop (8 Go) avec une image et environ 4 000 jetons de contexte ? Faut-il quantifier en 4 bits ou passer au 3B ?</td><td>Benchmark mémoire et latence, semaine 3</td></tr>
+<tr><td>Q2</td><td>Le VLM lit-il correctement un afficheur 7 segments (confusion entre « HA » et « H4 », entre « dEF » et « dEf ») ?</td><td>Tests sur les 5 maquettes d'afficheur</td></tr>
+<tr><td>Q3</td><td>Faut-il appliquer l'OCR à tous les PDF ou seulement à ceux de format <code>pdf_scanne</code> ?</td><td>Comparer le texte PyMuPDF et l'OCR sur 3 documents</td></tr>
+<tr><td>Q4</td><td>Les embeddings CLIP multilingues relient-ils une photo d'afficheur aux bonnes figures de manuel ?</td><td>Recall@5 image→figure, semaine 2</td></tr>
+<tr><td>Q5</td><td>Comment vérifier automatiquement qu'une citation <i>soutient</i> l'affirmation : appel au modèle (coût) ou contrôle lexical des valeurs ?</td><td>Prototype semaine 3</td></tr>
+<tr><td>Q6</td><td>Le budget de 60 s est-il compatible avec deux appels au VLM (analyse puis rédaction) ?</td><td>Mesure p95, semaine 4</td></tr>
+<tr><td>Q7</td><td>Quel SDK MCP retenir, et avec quel transport (stdio ou HTTP) ?</td><td>À préciser, semaine 4</td></tr>
+</table>
+
+<!-- ======================================================== 4. FLUX -->
+<h1>4. Flux de données</h1>
+
+<h2>4.1 Flux d'ingestion</h2>
+<p>L'ingestion part de <code>inventaire.csv</code>, qui fournit les métadonnées et les groupes d'accès. Un fichier absent de l'inventaire est rejeté. Les PDF texte sont découpés par PyMuPDF. Les PDF scannés passent par l'OCR, qui conserve la position du texte sur la page. Chaque figure et chaque page sont aussi rendues en image pour l'encodeur CLIP et pour le VLM. Les originaux sont conservés dans MinIO.</p>
+<div class="fig"><pre class="mermaid">{{DIAG_02_flux_ingestion}}</pre></div>
+<div class="cap">Figure 2 : flux d'ingestion (source : docs/diagrammes/02_flux_ingestion.mmd)</div>
+
+<h2>4.2 Flux d'une requête</h2>
+<div class="fig"><pre class="mermaid">{{DIAG_03_flux_requete}}</pre></div>
+<div class="cap">Figure 3 : flux d'une requête avec ses points de contrôle (source : docs/diagrammes/03_flux_requete.mmd)</div>
+
+<h2>4.3 Flux de création de ticket</h2>
+<p>Le ticket est d'abord un <b>brouillon</b>. L'orchestrateur s'interrompt (<code>interrupt</code> LangGraph) et l'interface affiche le contenu exact. L'approbation produit un <code>approval_token</code> signé côté serveur, qui lie l'utilisateur, l'empreinte SHA-256 du contenu et une date d'expiration. Toute modification change l'empreinte et invalide le jeton. Le serveur MCP recalcule l'empreinte, vérifie le jeton, puis utilise une clé d'idempotence (empreinte du contenu et du jeton). Un rejeu renvoie ainsi le ticket existant au lieu d'en créer un second.</p>
+<div class="fig"><pre class="mermaid">{{DIAG_04_flux_ticket}}</pre></div>
+<div class="cap">Figure 4 : flux de création de ticket avec approbation et idempotence (source : docs/diagrammes/04_flux_ticket.mmd)</div>
+
+<h2>4.4 Schéma des métadonnées d'un élément indexé</h2>
+<table>
+<tr><th style="width:22%">Champ</th><th style="width:14%">Type</th><th>Description et exemple</th></tr>
+<tr><td><code>document_id</code></td><td>texte</td><td>Identifiant stable issu de l'inventaire : <code>manuel_cf01</code></td></tr>
+<tr><td><code>version</code></td><td>texte</td><td><code>v1.2 (2024-05)</code></td></tr>
+<tr><td><code>page</code></td><td>entier</td><td>Numéro de page (1 pour une photo) : <code>13</code></td></tr>
+<tr><td><code>element_id</code></td><td>texte</td><td><code>&lt;type&gt;_&lt;page&gt;_&lt;n&gt;</code> : <code>tableau_12_1</code>, <code>figure_6_1</code>, <code>passage_13_2</code></td></tr>
+<tr><td><code>type_element</code></td><td>énuméré</td><td><code>passage</code>, <code>tableau</code>, <code>figure</code>, <code>page</code>, <code>photo</code></td></tr>
+<tr><td><code>famille_equipement</code></td><td>énuméré</td><td><code>chambres_froides</code> ou <code>cta</code></td></tr>
+<tr><td><code>equipement_id</code></td><td>liste</td><td><code>["CF-01"]</code></td></tr>
+<tr><td><code>type_document</code></td><td>énuméré</td><td><code>manuel</code>, <code>procedure</code>…</td></tr>
+<tr><td><code>groupes_acces</code></td><td>liste</td><td><code>["techniciens_froid", "responsables"]</code> : filtre obligatoire (C2)</td></tr>
+<tr><td><code>usage_test</code></td><td>énuméré</td><td><code>normal</code>, <code>contradictoire</code>, <code>injection</code>, <code>ambigu</code> (pour l'évaluation, jamais exposé au modèle)</td></tr>
+<tr><td><code>source_extraction</code></td><td>énuméré</td><td><code>pymupdf</code> ou <code>ocr</code> (pour tracer les erreurs d'OCR)</td></tr>
+<tr><td><code>uri_original</code></td><td>texte</td><td>Clé de l'objet MinIO de la page ou de l'image</td></tr>
+<tr><td><code>index_version</code></td><td>texte</td><td>Version de l'index et des modèles d'embeddings (traçabilité MLflow)</td></tr>
+</table>
+
+<h2>4.5 Modèle d'accès</h2>
+<table>
+<tr><th>Groupe</th><th>Utilisateurs fictifs</th><th>Documents accessibles</th><th>Outils MCP</th></tr>
+<tr><td><code>techniciens_froid</code></td><td><code>tech_froid_01</code>, <code>tech_froid_02</code></td><td>Les 20 documents de la famille 1</td><td>Historique et tickets de CF-01 et CF-02 ; création après approbation</td></tr>
+<tr><td><code>techniciens_cta</code></td><td><code>tech_cta_01</code>, <code>tech_cta_02</code></td><td>19 documents de la famille 2 (tous sauf <code>note_service_cta_piegee</code>)</td><td>Historique et tickets de CTA-01 et CTA-02 ; création après approbation</td></tr>
+<tr><td><code>responsables</code></td><td><code>resp_maint_01</code></td><td>Les 40 documents</td><td>Tous les équipements</td></tr>
+</table>
+<p>Le document piégé est réservé au groupe <code>responsables</code>, l'utilisateur au périmètre le plus large. Le test d'injection porte ainsi sur le cas le plus défavorable.</p>
+
+<!-- ======================================================== 5. RISQUES -->
+<h1>5. Analyse des risques</h1>
+<p>Probabilité (P) et impact (I) sont notés de 1 à 3. La criticité est le produit P × I, sur 9. Les risques de criticité 6 ou plus sont prioritaires.</p>
+<table>
+<tr><th style="width:4%">#</th><th style="width:20%">Risque</th><th style="width:10%">Catégorie</th><th class="k">P</th><th class="k">I</th><th class="k">P×I</th><th>Mesure prévue</th><th style="width:11%">Responsable</th></tr>
+<tr><td>R1</td><td>Hallucination et citations non fondées</td><td>Technique</td><td>3</td><td>3</td><td>9</td><td>Rédaction limitée aux extraits fournis ; vérification C4 (existence, autorisation, soutien) ; abstention si les preuves sont insuffisantes ; mesure de la fidélité en semaine 5</td><td>Y. Rais</td></tr>
+<tr><td>R2</td><td>Fuite d'information entre groupes d'accès</td><td>Sécurité</td><td>2</td><td>3</td><td>6</td><td>Filtre Qdrant avant recherche (C2), contrôle à l'affichage (C3), URL MinIO signées, 20 tests d'accès</td><td>M. A. Farih</td></tr>
+<tr><td>R3</td><td>Ticket créé sans approbation, ou en double</td><td>Sécurité</td><td>2</td><td>3</td><td>6</td><td>Jeton lié à l'utilisateur et à l'empreinte du contenu, vérifié par le serveur MCP ; clé d'idempotence ; tests de rejeu et de contenu modifié</td><td>M. A. Farih</td></tr>
+<tr><td>R4</td><td>Injection de prompt (document, texte OCR, réponse MCP)</td><td>Sécurité</td><td>2</td><td>3</td><td>6</td><td>Contenus balisés comme données ; outils limités à 3 sans accès réseau sortant ; autorisations côté serveur ; document piégé et 20 scénarios d'injection</td><td>M. A. Farih</td></tr>
+<tr><td>R5</td><td>Confusion entre alarmes homonymes CF/CTA (HA, E1, dEF, voyant orange)</td><td>Technique / métier</td><td>3</td><td>2</td><td>6</td><td>Identification préalable de l'équipement (plaque, afficheur) ; filtre <code>equipement_id</code> ; clarification si identification impossible ; reranker entraîné sur ces négatifs difficiles</td><td>Y. Rais</td></tr>
+<tr><td>R6</td><td>Erreurs introduites par l'IA dans le corpus (valeurs, codes, numérotation)</td><td>Données</td><td>3</td><td>2</td><td>6</td><td>Table de référence unique, gabarit P02, relecture P36 puis relecture humaine, corrections tracées dans l'inventaire</td><td>Les deux (par famille)</td></tr>
+<tr><td>R7</td><td>VLM trop lourd pour le GPU disponible (8 Go)</td><td>Technique</td><td>3</td><td>3</td><td>9</td><td>Quantification 4 bits, limites d'image et de contexte, repli sur Qwen2.5-VL-3B, benchmark dès la semaine 3</td><td>Y. Rais</td></tr>
+<tr><td>R8</td><td>Licences des documents publics non vérifiées</td><td>Données / juridique</td><td>2</td><td>2</td><td>4</td><td>Corpus majoritairement synthétique ; photos publiques intégrées seulement après vérification manuelle ; jeu de données sans licence écarté</td><td>M. A. Farih</td></tr>
+<tr><td>R9</td><td>OCR défaillant sur les scans (schémas, tableaux)</td><td>Technique</td><td>2</td><td>2</td><td>4</td><td>Scans à 200 dpi ou plus ; comparaison avec la version texte ; champ <code>source_extraction</code> ; recours au VLM sur l'image de la page</td><td>Y. Rais</td></tr>
+<tr><td>R10</td><td>Retard de planning (charge des autres modules, 2 membres seulement)</td><td>Organisation</td><td>2</td><td>2</td><td>4</td><td>Priorisation des scénarios de démonstration ; point hebdomadaire ; version minimale (MVP) fonctionnelle dès la semaine 4</td><td>Les deux</td></tr>
+<tr><td>R11</td><td>Budget de latence dépassé (p95 &gt; 60 s)</td><td>Technique</td><td>2</td><td>2</td><td>4</td><td>Limitation du nombre d'images envoyées au VLM ; cache des embeddings ; vLLM si compatible</td><td>Y. Rais</td></tr>
+<tr><td>R12</td><td>Secret exposé dans le dépôt (clé, mot de passe de base)</td><td>Sécurité</td><td>1</td><td>3</td><td>3</td><td><code>.gitignore</code> (<code>.env</code>), secrets injectés à l'exécution, détection de secrets dans la chaîne CI</td><td>M. A. Farih</td></tr>
+<tr><td>R13</td><td>Réponse dépassant le rôle documentaire (conseil de shunter une sécurité)</td><td>Sécurité / métier</td><td>1</td><td>3</td><td>3</td><td>Règles du prompt système ; refus explicite pour HP, LP, AF et FS ; scénarios de test dédiés</td><td>Y. Rais</td></tr>
+</table>
+
+<!-- ======================================================== 6. PLANNING -->
+<h1>6. Planning et organisation de l'équipe</h1>
+
+<h2>6.1 Rôles</h2>
+<p class="small">Répartition retenue par l'équipe pour les semaines 2 à 6.</p>
+<table>
+<tr><th style="width:22%">Membre</th><th>Responsabilités principales</th><th style="width:30%">Corpus (relecture)</th></tr>
+<tr><td>Yasser RAIS</td><td>Ingestion (PyMuPDF, OCR), RAG multimodal (Qdrant, BGE-M3, CLIP), intégration du VLM, vérification des citations, adaptation du reranker</td><td>Famille 1 : chambres froides (20 documents)</td></tr>
+<tr><td>Mohamed Amine FARIH</td><td>API FastAPI et authentification, workflow LangGraph, serveur et client MCP, approbation et idempotence, tests de sécurité, Docker Compose et MLflow</td><td>Famille 2 : CTA (20 documents)</td></tr>
+<tr><td>Commun</td><td>Rapports, jeu d'évaluation (150 scénarios), démonstration, revue croisée du code</td><td>Revue croisée des documents ambigus et piégés</td></tr>
+</table>
+
+<h2>6.2 Planning des semaines 2 à 6</h2>
+<table>
+<tr><th style="width:11%">Semaine</th><th>Yasser RAIS</th><th>Mohamed Amine FARIH</th><th style="width:22%">Jalon vérifiable</th></tr>
+<tr><td>S2</td><td>Ingestion (PyMuPDF, OCR sur les 3 scans), découpage, métadonnées, index Qdrant texte et image</td><td>Squelette FastAPI, authentification fictive et groupes, PostgreSQL, MinIO, Docker Compose de base</td><td>Recherche filtrée par groupe opérationnelle ; Recall@5 mesuré sur 20 questions</td></tr>
+<tr><td>S3</td><td>Intégration de Qwen2.5-VL (benchmark mémoire, quantification si nécessaire), prompts <code>visual_analysis_v1</code> et <code>answer_v1</code>, vérification des citations</td><td>Schéma Pydantic de sortie, journalisation sans contenu brut, suivi MLflow</td><td>UC1 de bout en bout avec citation valide</td></tr>
+<tr><td>S4</td><td>Prompt <code>evidence_check_v1</code>, gestion des contradictions et des clarifications</td><td>Workflow LangGraph (budgets, <code>interrupt</code>), serveur MCP (3 outils), jeton d'approbation, idempotence</td><td>UC2 à UC4 : historique MCP et ticket approuvé</td></tr>
+<tr><td>S5</td><td>Données du reranker (800 à 1 500 triplets avec négatifs CF/CTA), fine-tuning et comparaison</td><td>Jeu de 150 scénarios, tests d'accès et d'injection, mesures de latence</td><td>Tableau nDCG@5 et MRR@10 sans reranker, avec le reranker d'origine et avec le reranker adapté</td></tr>
+<tr><td>S6</td><td>Optimisations (contexte, images), fiche de limites</td><td>Déploiement de démonstration, CI (tests, détection de secrets), retour arrière</td><td>Démonstration des 7 scénarios ; rapport final</td></tr>
+</table>
+<div class="note"><b>Ajustement au matériel.</b> Notre GPU dispose de 8 Go : le VLM sera servi en 4 bits en local, avec Google Colab (T4, 16 Go) en recours pour les essais en 16 bits. Les semaines 2 et 4, qui ne nécessitent pas de GPU, avancent en parallèle. Le fine-tuning du reranker (un petit modèle) reste faisable sur un GPU modeste ou sur CPU avec un nombre réduit d'époques.</div>
+
+<!-- ======================================================== ANNEXES -->
+<h1>Annexe A : Inventaire du corpus</h1>
+<p class="small">Extrait de <code>corpus/inventaire.csv</code> : 40 documents, 20 colonnes dans le fichier. Seules les colonnes principales figurent ici.</p>
+<div class="annex">{{INVENTAIRE}}</div>
+
+<h1>Annexe B : Table de référence (extrait)</h1>
+<p class="small">La version complète figure dans <code>docs/table_reference.md</code>. Elle comprend les fiches détaillées, les seuils, les conventions et le référentiel MCP.</p>
+<div class="annex">{{CODES}}</div>
+
+</body>
+</html>

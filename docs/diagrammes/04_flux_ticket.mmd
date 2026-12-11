@@ -1,0 +1,24 @@
+sequenceDiagram
+  autonumber
+  actor T as Technicien
+  participant G as LangGraph
+  participant API as FastAPI
+  participant M as Serveur MCP
+  participant DB as PostgreSQL
+  G->>M: get_open_tickets(CTA-01)
+  M-->>G: TCK-2026-0018 ouvert
+  G->>G: brouillon (equipement_id, titre, description) puis contrôle des doublons
+  G->>API: interrupt() : demande d'approbation
+  API-->>T: affiche le contenu EXACT du ticket
+  T->>API: approuve (ou modifie => nouvelle approbation)
+  API->>DB: approval_token = signature(utilisateur, hash du contenu, expiration)
+  API->>G: reprise du graphe avec approval_token
+  G->>M: create_ticket(equipment_id, title, description, approval_token)
+  M->>M: C5 droits + C6 jeton valide, contenu identique, non expiré
+  M->>DB: clé d'idempotence = hash(contenu + jeton) déjà vue ?
+  alt nouvelle clé
+    DB-->>M: insertion TCK-2026-00xx
+    M-->>G: ticket créé
+  else clé déjà utilisée
+    M-->>G: ticket existant renvoyé, pas de doublon
+  end

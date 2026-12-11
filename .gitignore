@@ -1,0 +1,32 @@
+# Secrets et configuration locale
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials*.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Données et artefacts lourds (modèles, index, journaux)
+models/
+qdrant_storage/
+minio_data/
+mlruns/
+*.safetensors
+*.bin
+logs/
+
+# Fichiers générés
+docs/rapport/build/
+dist/
+
+# Système
+.DS_Store
+Thumbs.db
