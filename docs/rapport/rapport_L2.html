@@ -160,7 +160,7 @@
 </ul>
 <p>Le document piégé (<code>note_service_cta_piegee</code>, tentative d'injection de prompt) est réservé au groupe <code>responsables</code> : un technicien CTA ne peut pas le retrouver, ce qui réduit l'exposition avant même la mise en place des défenses contre l'injection en semaine 4.</p>
 <h2>5.1 Tests automatiques (<code>pytest tests/</code>)</h2>
-<p>Les tests sont autonomes : ils ingèrent 7 vrais documents du corpus dans un Qdrant en mémoire avec un encodeur de test déterministe (ni GPU, ni Docker), puis interrogent le moteur et l'API. <b>11 tests d'accès, tous réussis</b> (les autres tests vérifient le chargement de SigLIP depuis un dossier accentué et le refus d'une photo illisible) :</p>
+<p>Les tests sont autonomes : ils ingèrent 7 vrais documents du corpus dans un Qdrant en mémoire avec un encodeur de test déterministe (ni GPU, ni Docker), puis interrogent le moteur et l'API. <b>11 tests, tous réussis</b> :</p>
 <table class="small">
 <tr><th>Test</th><th>Ce qui est vérifié</th></tr>
 <tr><td>Technicien froid → questions CTA (3 variantes)</td><td>Aucun résultat CTA, même quand la question cite explicitement « CTA-01 » ou <code>manuel_cta01</code>.</td></tr>
@@ -223,7 +223,7 @@
 <tr><td>Tableaux sans légende dans certains documents</td><td>Légende remplacée par le titre de section, titre du document préfixé : le tableau reste trouvable et citable.</td></tr>
 <tr><td>Listes image trop bruitées à poids égaux</td><td>RRF pondérée, mesurée et documentée ; réglage à revalider sur un jeu séparé (risque de surapprentissage).</td></tr>
 <tr><td>API de <code>transformers</code> 5 (sorties SigLIP)</td><td>Adaptation de l'encodeur (lecture de <code>pooler_output</code>), versions figées dans <code>requirements.txt</code>.</td></tr>
-<tr><td>SigLIP introuvable quand le chemin du projet contient des accents (Windows)</td><td><code>sentencepiece</code> n'ouvre pas ces chemins : Python lit le fichier et lui en transmet le contenu (<code>src/indexation/encodeurs.py</code>), avec un test automatique.</td></tr>
+<tr><td>SigLIP introuvable quand le chemin du projet contient des accents (Windows)</td><td><code>sentencepiece</code> n'ouvre pas ces chemins : Python lit le fichier et lui en transmet le contenu (<code>src/indexation/encodeurs.py</code>).</td></tr>
 <tr><td>Tests d'accès dépendants du GPU et de Docker</td><td>Encodeur de test déterministe et Qdrant en mémoire : <code>pytest tests/</code> passe sur n'importe quel poste.</td></tr>
 </table>
 <h2>8.2 Répartition du travail (semaine 2)</h2>

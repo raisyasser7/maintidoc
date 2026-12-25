@@ -98,7 +98,7 @@ maintidoc/
 │   └── api.py                     # FastAPI
 ├── app/streamlit_app.py           # page de test
 ├── scripts/                       # ingest.py, evaluer_recherche.py, benchmarks, outils du livrable 1
-├── tests/                         # test_acces.py (contrôle d'accès), test_encodeurs.py (chemins accentués), test_api_photo.py
+├── tests/test_acces.py            # tests du contrôle d'accès
 ├── eval/                          # questions_test.csv, benchmark_outils.csv, photos de requête, résultats
 ├── docs/
 │   ├── outils_L2.md               # outils, versions, licences
