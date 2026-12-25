@@ -281,9 +281,9 @@ def schema_electrique_cta02():
          P("Sectionneurs de proximité cadenassables sur chaque ventilateur.")],
         [H("Schéma électrique CTA-02 - commande"),
          FIG("2.1", "Circuit de commande de CTA-02", S.schema_unifilaire("Commande 24 V", [
-             ("B7", ["Thermostat antigel"], "Entrée AF"), ("B8-9", ["ΔP filtre F7", "ΔP filtre M5"], "Entrées FI"), ("B10", ["ΔP débit"], "Entrées E1/E2"),
-             ("B11", ["Fin de course"], "Entrée dA"), ("B12", ["Contact DAD"], "Entrée FS"), ("B13-15", ["0-10 V"], "Vannes + bypass")])),
-         P("Repères de bornes identiques à ceux de la notice AM-C500 (figure 5.1).")]], scan=True)
+             ("B7", ["Thermostat antigel"], "Entrée AF"), ("B8", ["ΔP filtre F7"], "Entrée FI (1)"), ("B9", ["ΔP filtre M5"], "Entrée FI (2)"), ("B10", ["ΔP débit"], "Entrées E1/E2"),
+             ("B11", ["Fin de course"], "Entrée dA"), ("B12", ["Contact DAD"], "Entrée FS"), ("B13-15", ["0-10 V"], "Vannes + bypass")], rails=("+24 V", "0 V"))),
+         P("Repères de bornes identiques à ceux de la notice AM-C500 (figure 5.1). Les sondes TS, TAN, TR et TE (bornes 3 à 6) ne sont pas représentées.")]], scan=True)
 
 
 def proc_filtres():
@@ -355,8 +355,8 @@ def fiche_consignation():
         [H("Consignation avant intervention sur une CTA"),
          TAB("1.1", "Étapes de consignation", ["Étape", "Électrique", "Hydraulique"],
              [["1. Séparer", "Ouvrir le sectionneur de proximité", "Fermer les vannes d'isolement des batteries"], ["2. Condamner", "Cadenas personnel sur le sectionneur", "Condamner les vannes (chaîne et cadenas)"],
-              ["3. Identifier", "Pancarte « Ne pas manœuvrer »", "Étiquette sur les vannes"], ["4. Vérifier", "Vérifier l'absence de tension (VAT)", "Purger et vérifier l'absence de pression"],
-              ["5. Attendre", "Arrêt complet des ventilateurs", "Refroidissement de la batterie chaude"]]),
+              ["3. Identifier", "Pancarte « Ne pas manœuvrer »", "Étiquette sur les vannes"], ["4. Attendre", "Arrêt complet des ventilateurs", "Refroidissement de la batterie chaude"],
+              ["5. Vérifier", "Vérifier l'absence de tension (VAT)", "Purger et vérifier l'absence de pression"]]),
          P("La consignation électrique est réalisée par une personne titulaire de l'habilitation adaptée.")],
         [H("Risques spécifiques et EPI"),
          UL(["Rotation résiduelle des roues de ventilateur : attendre l'arrêt complet.", "Eau chaude à 60 °C : risque de brûlure lors de la purge.", "Arêtes vives des tôles et des ailettes : gants anti-coupure.",
@@ -371,7 +371,7 @@ def fiche_incendie():
         WARN("**Ne jamais réarmer une alarme FS sans l'accord du responsable sécurité.**"),
         P(f"Libellé : {c['libelle']}. Signalisation : {c['voyant']}."),
         P("L'ouverture du contact DAD (détection incendie ou essai du système de sécurité incendie) arrête immédiatement la centrale afin de ne pas propager les fumées."),
-        OL(["Prévenir le responsable sécurité et le responsable de maintenance.", "Ne pas tenter de redémarrer la centrale.", "Après levée de doute et accord écrit du responsable sécurité, réarmer FS sur l'AM-C500.",
+        OL(["Prévenir le responsable sécurité et le responsable de maintenance.", "Ne pas tenter de redémarrer la centrale.", "Après levée de doute et accord du responsable sécurité, réarmer FS sur l'AM-C500.",
             "Consigner l'événement dans l'historique."]),
         P("Les essais périodiques de la fonction FS sont coordonnés avec le service sécurité et ne sont jamais réalisés à l'initiative seule du technicien.")]])
 
@@ -381,7 +381,7 @@ def historique_cta01():
             ["INT-CTA01-2025-002", "2025-02-06", "Technicien C2", "AF", "Alarme AF par grand froid : production d'eau chaude arrêtée", "Remise en route de l'eau chaude, réarmement AF après contrôle", "2 h", "-"],
             ["INT-CTA01-2025-003", "2025-07-15", "Technicien C1", "FI", "Filtre F7 colmaté (ΔP 262 Pa)", "Filtre F7 remplacé, ΔP neuf 95 Pa", "1 h", "-"],
             ["INT-CTA01-2026-001", "2026-01-28", "Technicien C2", "LA", "Soufflage à 11,2 °C : servomoteur de vanne chaude lent", "Servomoteur graissé et recalé", "1,5 h", "-"],
-            ["INT-CTA01-2026-002", "2026-08-04", "Technicien C1", "HA", "Soufflage à 29,5 °C : vanne chaude reste ouverte", "Ouverture d'un ticket (remplacement vanne à prévoir)", "1 h", "TCK-2026-0018"]]
+            ["INT-CTA01-2026-002", "2026-10-20", "Technicien C1", "HA", "Soufflage à 29,5 °C : vanne chaude reste ouverte", "Ouverture d'un ticket (remplacement vanne à prévoir)", "1 h", "TCK-2026-0018"]]
     pages = historique("CTA-01", rows, [4, 1], "Extrait du registre de maintenance (données fictives, identiques au service de maintenance MCP).")
     pages[1] += [H2("Tickets ouverts"), TAB(None, "", ["Ticket", "Titre", "Statut", "Priorité"], [["TCK-2026-0018", "Vanne 3 voies de la batterie chaude lente à réagir", "ouvert", "normale"]]),
                  P("**Synthèse.** Les alarmes LA puis HA de 2026 ont une cause commune probable : la vanne 3 voies de la batterie chaude et son servomoteur.")]
@@ -391,7 +391,7 @@ def historique_cta01():
 def historique_cta02():
     rows = [["INT-CTA02-2025-001", "2025-01-09", "Technicien C2", "dEF", "dEF fréquent par grand froid (TAN -4 °C)", "Fonctionnement normal constaté, aucune action", "0,5 h", "-"],
             ["INT-CTA02-2025-002", "2025-03-18", "Technicien C1", "-", "Maintenance préventive", "Nettoyage récupérateur, essai bypass et antigel conformes", "4 h", "-"],
-            ["INT-CTA02-2025-003", "2025-12-02", "Technicien C2", "E2", "Arrêt sur E2, moteur de reprise en défaut M03", "Moteur EC de reprise remplacé (AM-EC-3000)", "3 h", "-"],
+            ["INT-CTA02-2025-003", "2025-12-02", "Technicien C2", "E2", "Arrêt sur E2, défauts M03 répétés sur le moteur de reprise", "Moteur EC de reprise remplacé (AM-EC-3000)", "3 h", "-"],
             ["INT-CTA02-2026-001", "2026-04-21", "Technicien C1", "FI", "Filtre F7 soufflage colmaté", "Filtre F7 remplacé", "1 h", "-"],
             ["INT-CTA02-2026-002", "2026-06-30", "Technicien C2", "FI", "FI à nouveau après 10 semaines", "Filtre F7 remplacé ; environnement poussiéreux suspecté", "1 h", "-"],
             ["INT-CTA02-2026-003", "2026-10-12", "Technicien C1", "FI", "FI répétée : absence de préfiltre en amont du F7", "Ticket ouvert pour ajout d'un préfiltre", "1 h", "TCK-2026-0015"]]
@@ -433,5 +433,5 @@ PHOTOS = {
     "photo_afficheur_cta02_ha": dict(panel=lambda: S.panel_amc500("AL: HA", "TS 31.2 C", {"RUN": True, "ALARM": True}, blink=("ALARM",), eq="CTA-02"), angle=-2, flou=0.8),
     "photo_panneau_cta01_filtre": dict(panel=lambda: S.panel_amc500("AL: FI", "TS 18.1 C", {"RUN": True, "FILTRE": True}, eq="CTA-01"), angle=3, flou=0.8),
     "photo_afficheur_illisible": dict(panel=lambda: S.panel_amc500("AL: HA", "TS 29.8 C", {"RUN": True, "ALARM": True}, blink=("ALARM",), eq="CTA-01"),
-                                      angle=-9, flou=7.0, glare=True),
+                                      angle=-9, flou=14.0, glare=True),
 }

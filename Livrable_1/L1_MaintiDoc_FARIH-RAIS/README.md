@@ -38,7 +38,7 @@ maintidoc/
 │   └── assembler_livrable.py   # assemble le ZIP de dépôt
 └── corpus/
     ├── inventaire.csv          # 40 documents (39 synthétiques, 1 photo publique), 20 colonnes, UTF-8
-    ├── prompts_corpus.md       # prompts P01 à P38 (traçabilité de l'IA)
+    ├── prompts_corpus.md       # prompts P01 à P44 (traçabilité de l'IA)
     ├── documents/famille_1/    # chambres froides
     ├── documents/famille_2/    # CTA
     └── images/                 # photos et maquettes d'afficheurs

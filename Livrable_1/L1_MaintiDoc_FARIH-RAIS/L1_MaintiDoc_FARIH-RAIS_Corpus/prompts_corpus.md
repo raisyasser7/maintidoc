@@ -6,7 +6,7 @@ Chaque prompt est numéroté (P01, P02...) ; la colonne `outil_ia` de `inventair
 **Mode de génération.** Les plans page par page des prompts P03 à P35 ont été exécutés par Claude (Claude Code, 2026-12-11) sous la forme d'un générateur
 Python (`scripts/corpus_gen/`) : le texte rédigé par l'IA y est stocké, les valeurs sont lues dans `docs/table_reference.md`, puis chaque PDF est mis en page
 et contrôlé automatiquement (nombre de pages, figures et tableaux à la bonne page, codes d'alarme de la bonne famille, absence de débordement).
-Les schémas sont dessinés en SVG par le générateur ; les « photos » d'afficheurs sont des maquettes numériques ; les scans sont simulés.
+Les schémas sont dessinés en SVG par le générateur ; les six images synthétiques (5 maquettes d'afficheur, 1 illustration) viennent du même générateur (P39 à P44) ; les scans sont simulés.
 Toute sortie de l'IA est relue par le membre indiqué dans `verifie_par` ; les corrections sont reportées dans la colonne `corrections`.
 
 ---
@@ -564,7 +564,7 @@ p.1 principe (TE < +1 °C -> ouverture progressive du bypass, code dEF, voyant A
 DOCUMENT À RÉDIGER : « Fiche sécurité - consignation avant intervention sur CTA »
 document_id : fiche_securite_consignation_cta | version : v1.0 (2023-03) | équipement(s) : CTA-01 ; CTA-02 | nombre de pages : 2
 PLAN PAGE PAR PAGE :
-p.1 tableau 1.1 étapes de consignation électrique et hydraulique (séparer, condamner, identifier, vérifier l'absence de tension, attendre l'arrêt des ventilateurs) ; p.2 risques spécifiques (rotation résiduelle, eau chaude 60 °C), EPI. Rester général : renvoyer à l'habilitation électrique de l'intervenant.
+p.1 tableau 1.1 étapes de consignation électrique et hydraulique (séparer, condamner, identifier, attendre l'arrêt des ventilateurs et le refroidissement de la batterie, vérifier l'absence de tension puis purger) ; p.2 risques spécifiques (rotation résiduelle, eau chaude 60 °C), EPI. Rester général : renvoyer à l'habilitation électrique de l'intervenant.
 ```
 
 ## P32 - Consigne - arrêt sécurité incendie des CTA (code FS)
@@ -598,7 +598,7 @@ document_id : historique_cta01 | version : v2026-11 | équipement(s) : CTA-01 | 
 PLAN PAGE PAR PAGE :
 p.1-2 tableau 1.1. Entrées : INT-CTA01-2025-001 (2025-01-20) préventive + filtres ; INT-CTA01-2025-002 (2025-02-06) AF par grand froid, eau chaude coupée, réarmement ;
 INT-CTA01-2025-003 (2025-07-15) FI filtre F7 remplacé (ΔP 262 Pa) ; INT-CTA01-2026-001 (2026-01-28) LA, servomoteur vanne chaude lent ;
-INT-CTA01-2026-002 (2026-08-04) HA 29,5 °C, vanne chaude reste ouverte -> ouverture TCK-2026-0018 (statut ouvert).
+INT-CTA01-2026-002 (2026-10-20) HA 29,5 °C, vanne chaude reste ouverte -> ouverture TCK-2026-0018 (statut ouvert).
 ```
 
 ## P34 - Historique des interventions CTA-02 (2025-2026)
@@ -615,7 +615,7 @@ DOCUMENT À RÉDIGER : « Historique des interventions CTA-02 (2025-2026) »
 document_id : historique_cta02 | version : v2026-11 | équipement(s) : CTA-02 | nombre de pages : 3
 PLAN PAGE PAR PAGE :
 p.1-3 tableau 1.1. Entrées : INT-CTA02-2025-001 (2025-01-09) dEF fréquent par grand froid, fonctionnement normal ; INT-CTA02-2025-002 (2025-03-18) préventive ;
-INT-CTA02-2025-003 (2025-12-02) E2 ventilateur de reprise, code moteur M03, moteur remplacé ; INT-CTA02-2026-001 (2026-04-21) FI F7 soufflage remplacé ;
+INT-CTA02-2025-003 (2025-12-02) E2 ventilateur de reprise, défauts M03 répétés, moteur remplacé ; INT-CTA02-2026-001 (2026-04-21) FI F7 soufflage remplacé ;
 INT-CTA02-2026-002 (2026-06-30) FI à nouveau après 10 semaines ; INT-CTA02-2026-003 (2026-10-12) FI répétée -> TCK-2026-0015 (statut en_cours), hypothèse : préfiltre manquant.
 ```
 
@@ -670,7 +670,7 @@ chaque code d'alarme cité doit appartenir à la famille de l'équipement. Liste
 - **Outil :** Claude (Anthropic), via Claude Code (API de recherche de Wikimedia Commons, métadonnées de licence lues à la source)
 - **Date :** 2026-12-11
 - **Documents visés :** `images/photo_evaporateur_givre.jpg`, `images/photo_cta_toiture.jpg`
-- **Résultat :** (a) aucune photo libre exploitable d'évaporateur givré -> illustration réalisée par l'équipe ; (b) photo « 130420-F-ZZ999-101 (15718415681), rooftop HVAC.jpg », domaine public, logo de marque réelle flouté.
+- **Résultat :** (a) aucune photo libre exploitable d'évaporateur givré -> illustration générée avec Claude (P41) ; (b) photo « 130420-F-ZZ999-101 (15718415681), rooftop HVAC.jpg », domaine public, logo de marque réelle flouté.
 
 ```text
 Propose des mots-clés de recherche (français et anglais) pour trouver sur Wikimedia Commons :
@@ -680,3 +680,81 @@ Ne fournis aucune URL de fichier précise : je ferai la recherche et vérifierai
 ```
 
 > Règle : un lien ou une licence proposés par l'IA ne sont jamais considérés comme fiables sans vérification manuelle sur la page source.
+
+## P39 à P44 - Images synthétiques
+
+> **Transparence.** Ces six images ont été produites avec Claude. Elles étaient d'abord déclarées à tort « non » dans la colonne `genere_par_ia` ;
+> l'erreur a été corrigée le 2026-12-25. Les prompts d'origine n'avaient pas été consignés : les consignes ci-dessous sont **reconstituées**
+> à partir des paramètres du générateur (`PHOTOS` dans `contenu_f1.py` et `contenu_f2.py`), et non recopiées.
+
+### P39 - Afficheur FN-R300 de CF-01 en alarme HA
+- **Outil :** Claude (Anthropic), via Claude Code - dessin SVG exécuté par le générateur scripts/corpus_gen/
+- **Date :** 2026-12-11 (consigne reconstituée le 2026-12-25)
+- **Document visé :** `images/photo_afficheur_cf01_ha.png` (document_id `photo_afficheur_cf01_ha`)
+- **Consigne reconstituée :**
+
+```text
+Panneau FN-R300 : afficheur rouge à 7 segments « HA » ; voyants COMP et FAN verts allumés, DEF éteint,
+ALARM rouge clignotant (halo) ; plaque « Équipement : CF-01 ».
+Rendu : panneau vu de face sur une paroi métallique grise, image de 1000 x 750 px, inclinaison de -3°, flou léger (0,7).
+```
+
+### P40 - Afficheur FN-R300 de CF-02 en dégivrage
+- **Outil :** Claude (Anthropic), via Claude Code - dessin SVG exécuté par le générateur scripts/corpus_gen/
+- **Date :** 2026-12-11 (consigne reconstituée le 2026-12-25)
+- **Document visé :** `images/photo_afficheur_cf02_def.png` (document_id `photo_afficheur_cf02_def`)
+- **Consigne reconstituée :**
+
+```text
+Panneau FN-R300 : afficheur rouge à 7 segments « dEF » ; voyant DEF orange allumé, les autres éteints ;
+plaque « Équipement : CF-02 ».
+Rendu : panneau vu de face sur une paroi métallique grise, image de 1000 x 750 px, inclinaison de 2,5°, flou léger (0,8).
+```
+
+### P41 - Illustration d'un évaporateur de chambre froide pris en glace
+- **Outil :** Claude (Anthropic), via Claude Code - dessin SVG exécuté par le générateur scripts/corpus_gen/
+- **Date :** 2026-12-11 (consigne reconstituée le 2026-12-25)
+- **Document visé :** `images/photo_evaporateur_givre.jpg` (document_id `photo_evaporateur_givre`)
+- **Consigne reconstituée :**
+
+```text
+Illustration plein cadre d'un évaporateur plafonnier à 3 ventilateurs dans une chambre froide : amas de givre
+plus denses en partie haute, stalactites de glace sous la batterie, bac de condensats.
+Image de 1000 x 750 px, inclinaison de -1,5°, flou léger (1,1).
+```
+
+### P42 - Afficheur AM-C500 de CTA-02 en alarme HA
+- **Outil :** Claude (Anthropic), via Claude Code - dessin SVG exécuté par le générateur scripts/corpus_gen/
+- **Date :** 2026-12-11 (consigne reconstituée le 2026-12-25)
+- **Document visé :** `images/photo_afficheur_cta02_ha.png` (document_id `photo_afficheur_cta02_ha`)
+- **Consigne reconstituée :**
+
+```text
+Panneau AM-C500 : écran LCD de 2 lignes « AL: HA » et « TS 31.2 C » ; voyant RUN vert allumé, ALARM rouge
+clignotant (halo), FILTRE et ANTIGIVRE éteints ; plaque « Équipement : CTA-02 ».
+Rendu : panneau vu de face sur une paroi métallique grise, image de 1000 x 750 px, inclinaison de -2°, flou léger (0,8).
+```
+
+### P43 - Panneau AM-C500 de CTA-01 avec voyant FILTRE allumé
+- **Outil :** Claude (Anthropic), via Claude Code - dessin SVG exécuté par le générateur scripts/corpus_gen/
+- **Date :** 2026-12-11 (consigne reconstituée le 2026-12-25)
+- **Document visé :** `images/photo_panneau_cta01_filtre.png` (document_id `photo_panneau_cta01_filtre`)
+- **Consigne reconstituée :**
+
+```text
+Panneau AM-C500 : écran LCD de 2 lignes « AL: FI » et « TS 18.1 C » ; voyants RUN vert et FILTRE orange allumés,
+les autres éteints ; plaque « Équipement : CTA-01 ».
+Rendu : panneau vu de face sur une paroi métallique grise, image de 1000 x 750 px, inclinaison de 3°, flou léger (0,8).
+```
+
+### P44 - Photo floue d'un afficheur (équipement non identifiable)
+- **Outil :** Claude (Anthropic), via Claude Code - dessin SVG exécuté par le générateur scripts/corpus_gen/
+- **Date :** 2026-12-11 (consigne reconstituée le 2026-12-25)
+- **Document visé :** `images/photo_afficheur_illisible.png` (document_id `photo_afficheur_illisible`)
+- **Consigne reconstituée :**
+
+```text
+Panneau AM-C500 : écran « AL: HA » et « TS 29.8 C », voyant ALARM rouge clignotant, plaque CTA-01, le tout rendu
+volontairement illisible pour tester la demande de clarification.
+Rendu : panneau vu de face sur une paroi métallique grise, image de 1000 x 750 px, inclinaison de -9°, flou fort (14,0 ; 7,0 à l'origine) et reflet sur l'écran.
+```

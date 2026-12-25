@@ -1,7 +1,7 @@
 Schéma électrique CF-02 - circuit de commande
-Commande 230 V
-L / +24 V
-N / 0 V
+Commande : entrées et sorties du FN-R300
+Bornier
+Commun
 B7-8
 Sonde S1
 FN-R300 entrée S1
@@ -22,4 +22,5 @@ B6
 Relais alarme
 Buzzer / report
 Figure 2.1 - Circuit de commande de CF-02
-Repères de bornes identiques à ceux de la notice FN-R300 (figure 5.1). Toute intervention se fait après consignation.
+Repères de bornes identiques à ceux de la notice FN-R300 (figure 5.1). Les sondes S1 et S2 sont raccordées
+directement au régulateur, jamais au circuit 230 V. Toute intervention se fait après consignation.

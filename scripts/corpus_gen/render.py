@@ -129,7 +129,7 @@ class Doc:
                     f"<table>{tr}</table></div>")
         if k == "sign":
             return ('<table class="sig"><tr><th>Rédigé par</th><th>Vérifié par</th><th>Approuvé par</th></tr>'
-                    "<tr><td>Technicien F1 / C1</td><td>Responsable R1</td><td>Responsable R1</td></tr></table>")
+                    f"<tr><td>{'Technicien F1' if self.eq.startswith('CF') else 'Technicien C1'}</td><td>Responsable R1</td><td>Responsable R1</td></tr></table>")
         raise ValueError(k)
 
     def html(self):

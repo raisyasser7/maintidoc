@@ -17,7 +17,7 @@ TYPES_TEXTE = {"passage", "tableau", "figure", "photo"}   # légende de figure e
 
 
 def client_qdrant(memoire: bool = False) -> QdrantClient:
-    return QdrantClient(":memory:") if memoire else QdrantClient(url=env("QDRANT_URL", "http://localhost:6333"))
+    return QdrantClient(":memory:") if memoire else QdrantClient(url=env("QDRANT_URL", "http://127.0.0.1:6333"))
 
 
 def point_id(uid: str, espace: str) -> str:

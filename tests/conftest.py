@@ -7,10 +7,12 @@ import sys
 from pathlib import Path
 
 import pytest
+from fastapi.testclient import TestClient
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from src.acces import Droits  # noqa: E402
+from src.api import creer_app  # noqa: E402
 from src.config import CORPUS  # noqa: E402
 from src.indexation.encodeurs import EncodeurHachage  # noqa: E402
 from src.indexation.index_qdrant import client_qdrant  # noqa: E402
@@ -33,3 +35,9 @@ def env_test(tmp_path_factory):
     indexer_corpus(elements, objets, store, meta, client, enc, enc, journal=lambda *_: None)
     droits = Droits()
     return dict(moteur=Moteur(client, enc, enc, droits), store=store, meta=meta, droits=droits, elements=elements)
+
+
+@pytest.fixture(scope="module")
+def api(env_test):
+    e = env_test
+    return TestClient(creer_app(e["moteur"], e["store"], e["meta"], e["droits"]))

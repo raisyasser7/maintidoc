@@ -54,7 +54,10 @@ def creer_app(moteur, store, meta, droits: Droits) -> FastAPI:
             data = await photo.read()
             if len(data) > TAILLE_MAX_PHOTO:
                 raise HTTPException(413, "photo trop volumineuse (8 Mo max)")
-            image = Image.open(io.BytesIO(data)).convert("RGB")
+            try:
+                image = Image.open(io.BytesIO(data)).convert("RGB")
+            except (OSError, SyntaxError, ValueError, Image.DecompressionBombError):
+                raise HTTPException(422, "photo illisible : envoyer une image PNG ou JPEG valide")
             image.thumbnail((1024, 1024))
         if not question.strip() and image is None:
             raise HTTPException(422, "question ou photo requise")

@@ -1,5 +1,7 @@
 # MaintiDoc - services de stockage du livrable 2
 # Lancement : docker compose up -d   (variables lues dans .env, voir .env.example)
+# Ports limités à cette machine (127.0.0.1) : Qdrant n'a pas de mot de passe, un accès réseau direct
+# contournerait le contrôle d'accès de l'API.
 name: maintidoc
 
 services:
@@ -7,7 +9,7 @@ services:
     image: qdrant/qdrant:v1.20.3   # même version mineure que qdrant-client 1.20.1
     environment:
       QDRANT__TELEMETRY_DISABLED: "true"   # aucun envoi de télémétrie vers l'extérieur
-    ports: ["6333:6333"]
+    ports: ["127.0.0.1:6333:6333"]
     volumes: ["qdrant_data:/qdrant/storage"]
     restart: unless-stopped
 
@@ -17,7 +19,7 @@ services:
       POSTGRES_DB: ${POSTGRES_DB:-maintidoc}
       POSTGRES_USER: ${POSTGRES_USER:-maintidoc}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?definir POSTGRES_PASSWORD dans .env}
-    ports: ["5432:5432"]
+    ports: ["127.0.0.1:5432:5432"]
     volumes: ["pg_data:/var/lib/postgresql/data"]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U maintidoc"]
@@ -33,7 +35,7 @@ services:
     environment:
       MINIO_ROOT_USER: ${MINIO_ROOT_USER:-maintidoc}
       MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?definir MINIO_ROOT_PASSWORD dans .env}
-    ports: ["9000:9000", "9001:9001"]
+    ports: ["127.0.0.1:9000:9000", "127.0.0.1:9001:9001"]
     volumes: ["minio_data:/data"]
     restart: unless-stopped
 

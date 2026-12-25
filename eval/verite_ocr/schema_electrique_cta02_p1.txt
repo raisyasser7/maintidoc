@@ -1,7 +1,7 @@
 Schéma électrique CTA-02 - puissance
 Puissance 400/230 V
-L / +24 V
-N / 0 V
+L
+N
 Q1
 Disjoncteur
 Sectionneur

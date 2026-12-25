@@ -51,7 +51,7 @@ class JsonlMeta:
 class PostgresMeta:
     def __init__(self):
         import psycopg
-        self.conn = psycopg.connect(host=env("POSTGRES_HOST", "localhost"), port=env("POSTGRES_PORT", "5432"),
+        self.conn = psycopg.connect(host=env("POSTGRES_HOST", "127.0.0.1"), port=env("POSTGRES_PORT", "5432"),
                                     dbname=env("POSTGRES_DB", "maintidoc"), user=env("POSTGRES_USER", "maintidoc"),
                                     password=env("POSTGRES_PASSWORD"), autocommit=True)
         self.conn.execute("""CREATE TABLE IF NOT EXISTS elements (

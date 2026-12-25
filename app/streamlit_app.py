@@ -10,7 +10,7 @@ import requests
 import streamlit as st
 import yaml
 
-API = os.environ.get("MAINTIDOC_API", "http://localhost:8000")
+API = os.environ.get("MAINTIDOC_API", "http://127.0.0.1:8000")
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 st.set_page_config(page_title="MaintiDoc - recherche", layout="wide")

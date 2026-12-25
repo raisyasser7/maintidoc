@@ -137,7 +137,7 @@
 | Régulateur | Afficheur | Voyants (gauche → droite) | Signal sonore |
 |---|---|---|---|
 | **FrigoNord FN-R300** (CF-01, CF-02) | 3 chiffres à 7 segments, **rouges** ; le code alterne avec la température | `COMP` vert · `FAN` vert · **`DEF` orange** · `ALARM` rouge | Buzzer |
-| **AéroMaroc AM-C500** (CTA-01, CTA-02) | **Écran LCD de 2 lignes**, rétroéclairage blanc ; ligne 1 « AL: <code> » | `RUN` vert · **`FILTRE` orange** · **`ANTIGIVRE` orange** (actif sur CTA-02 seulement) · `ALARM` rouge | Buzzer |
+| **AéroMaroc AM-C500** (CTA-01, CTA-02) | **Écran LCD de 2 lignes**, fond vert clair ; ligne 1 « AL: <code> » | `RUN` vert · **`FILTRE` orange** · **`ANTIGIVRE` orange** (actif sur CTA-02 seulement) · `ALARM` rouge | Buzzer |
 
 États d'un voyant : **fixe** ou **clignotant**. Une plaque signalétique portant l'`equipement_id` est collée sous chaque régulateur. C'est le principal indice pour lever une ambiguïté sur une photo.
 
@@ -254,4 +254,4 @@ Sources consultées (trouvées par recherche web le 2026-12-11, contenu à relir
 | Source | Constat (2026-12-10) | Décision proposée |
 |---|---|---|
 | Hugging Face : `truskovskiyk/electrical-data-sources` | 3 714 pages (image et texte extrait) issues de 158 PDF. Il s'agit de **manuels de service de climatiseurs split et de pompes à chaleur d'une marque réelle**, en anglais. **Aucune licence n'est déclarée** (la fiche du jeu de données est vide). On n'y trouve ni chambre froide, ni CTA. | **Ne pas l'intégrer au corpus** : licence inconnue, marque réelle, hors des deux familles. Il peut servir d'inspiration pour la structure d'un chapitre « dépannage par code d'erreur », sans rien copier. |
-| Wikimedia Commons (recherche P38, 2026-12-11) | Photo « 130420-F-ZZ999-101 (15718415681), rooftop HVAC.jpg » : domaine public d'après la page source, mais le logo d'une marque réelle est visible. Aucune photo libre exploitable d'évaporateur givré n'a été trouvée. | Photo retenue (`photo_cta_toiture`) avec le logo flouté. L'évaporateur est remplacé par une illustration de l'équipe. |
+| Wikimedia Commons (recherche P38, 2026-12-11) | Photo « 130420-F-ZZ999-101 (15718415681), rooftop HVAC.jpg » : domaine public d'après la page source, mais le logo d'une marque réelle est visible. Aucune photo libre exploitable d'évaporateur givré n'a été trouvée. | Photo retenue (`photo_cta_toiture`) avec le logo flouté. L'évaporateur est remplacé par une illustration générée avec Claude (P41). |

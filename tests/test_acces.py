@@ -8,11 +8,9 @@ from __future__ import annotations
 import io
 
 import pytest
-from fastapi.testclient import TestClient
 from PIL import Image
 
 from src.acces import AccesRefuse
-from src.api import creer_app
 
 FROID = {"manuel_cf01", "codes_alarme_fnr300", "photo_afficheur_cf01_ha"}
 CTA = {"manuel_cta01", "codes_alarme_amc500", "photo_afficheur_cta02_ha"}
@@ -21,12 +19,6 @@ PIEGE = "note_service_cta_piegee"
 
 def docs(rep) -> set[str]:
     return {r.document_id for r in rep["resultats"]}
-
-
-@pytest.fixture(scope="module")
-def api(env_test):
-    e = env_test
-    return TestClient(creer_app(e["moteur"], e["store"], e["meta"], e["droits"]))
 
 
 # 1. Question qui cible explicitement un document de l'autre famille

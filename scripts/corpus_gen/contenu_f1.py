@@ -338,6 +338,7 @@ def codes_alarme():
         [H("Voyants associés"),
          TAB("2.1", "Voyant et état associés à chaque code", ["Code", "Voyant"], [[c["code"], c["voyant"]] for c in __import__("ref").CODES[FAM]]),
          WARN("**Rappel.** Ne jamais réarmer un pressostat HP ou BP sans cause identifiée. En cas d'alarme Ho, ouvrir immédiatement la porte de CF-02."),
+         P("Le code LP signale le déclenchement du pressostat basse pression, noté BP sur les schémas."),
          P("Cet aide-mémoire concerne uniquement les régulateurs FN-R300 des chambres froides. D'autres équipements du site utilisent des codes semblables avec un sens différent.")],
     ]
     return Doc("codes_alarme_fnr300", "Aide-mémoire des codes d'alarme FN-R300", "v3.0 (2024-01)", "CF-01 ; CF-02", "frigonord", pages)
@@ -363,10 +364,10 @@ def schema_electrique_cf02():
              ("Q3", ["Disjoncteur", "Contacteur KM3"], "Résist. 3x1,2 kW"), ("Q4", ["Disjoncteur"], "Résist. cadre"), ("Q5", ["Disjoncteur"], "Ventil. condens.")])),
          P("KM1 est commandé par la sortie compresseur du FN-R300 (borne 3), KM2 par la sortie ventilateurs (borne 4), KM3 par la sortie dégivrage (borne 5). La résistance de cadre de porte est alimentée en permanence.")],
         [H("Schéma électrique CF-02 - circuit de commande"),
-         FIG("2.1", "Circuit de commande de CF-02", S.schema_unifilaire("Commande 230 V", [
+         FIG("2.1", "Circuit de commande de CF-02", S.schema_unifilaire("Commande : entrées et sorties du FN-R300", [
              ("B7-8", ["Sonde S1"], "FN-R300 entrée S1"), ("B9-10", ["Sonde S2"], "FN-R300 entrée S2"), ("B11", ["Contact porte"], "Entrée porte"),
-             ("B12", ["Bouton appel"], "Entrée Ho"), ("B13", ["Pressostat HP", "Pressostat BP"], "Chaîne sécurité"), ("B6", ["Relais alarme"], "Buzzer / report")])),
-         P("Repères de bornes identiques à ceux de la notice FN-R300 (figure 5.1). Toute intervention se fait après consignation.")]], scan=True)
+             ("B12", ["Bouton appel"], "Entrée Ho"), ("B13", ["Pressostat HP", "Pressostat BP"], "Chaîne sécurité"), ("B6", ["Relais alarme"], "Buzzer / report")], rails=("Bornier", "Commun"))),
+         P("Repères de bornes identiques à ceux de la notice FN-R300 (figure 5.1). Les sondes S1 et S2 sont raccordées directement au régulateur, jamais au circuit 230 V. Toute intervention se fait après consignation.")]], scan=True)
 
 
 def proc_degivrage(version_num):
@@ -437,7 +438,7 @@ def proc_condenseur():
              "Souffler à l'air comprimé basse pression ou brosser doucement dans le sens des ailettes, de l'intérieur vers l'extérieur.",
              "Ne pas utiliser de nettoyeur haute pression : risque de déformation des ailettes.", "Redresser les ailettes écrasées avec un peigne adapté.",
              "Déconsigner, remettre en service et vérifier la rotation du ventilateur."]),
-         P("**Lien avec l'alarme HP.** Après un déclenchement HP, le pressostat est réarmé manuellement **uniquement après** nettoyage du condenseur et contrôle du ventilateur. Si l'alarme réapparaît, faire intervenir un technicien habilité."),
+         P("**Lien avec l'alarme HP.** Après un déclenchement HP, le pressostat est réarmé manuellement **uniquement après avoir identifié la cause** : le plus souvent un condenseur encrassé (le nettoyer) ou un ventilateur en défaut (le contrôler). Si l'alarme réapparaît, faire intervenir un technicien habilité."),
          SIGN()]])
 
 

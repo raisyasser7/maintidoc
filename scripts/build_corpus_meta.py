@@ -40,6 +40,40 @@ CORR = {
     "proc_controle_ventilateur_ec": FIG, "proc_bypass_recuperateur_cta02": FIG,
 }
 
+# Corrections issues de la prélecture par IA du 2026-12-25 (ajoutées aux précédentes ; ne valent pas relecture humaine)
+PRELECTURE = "corrigé après prélecture par IA (2026-12-25) : "
+SIGNATURE = "cartouche de signature (un seul rédacteur)"
+CORR2 = {
+    "manuel_cf01": "fig 14.1, trait de S2 qui barrait le détendeur",
+    "manuel_cf02": "fig 16.1, trait de S2 qui barrait le détendeur",
+    "codes_alarme_fnr300": "lien entre le code LP et le pressostat BP précisé",
+    "schema_frigorifique_cf01": "trait de S2 qui barrait le détendeur",
+    "schema_frigorifique_cf02": "trait de S2 qui barrait le détendeur",
+    "schema_electrique_cf02": "tensions des rails (+24 V sur un circuit 400/230 V) ; sondes séparées du 230 V",
+    "proc_degivrage_cf02_v1": SIGNATURE, "proc_degivrage_cf02_v2": SIGNATURE, "proc_controle_etancheite_cf": SIGNATURE,
+    "proc_nettoyage_condenseur_cf": "condition de réarmement HP alignée sur les manuels ; " + SIGNATURE,
+    "proc_remplacement_sonde_fnr300": SIGNATURE,
+    "schema_electrique_cta02": "tensions des rails ; contacts des filtres F7 et M5 séparés (bornes 8 et 9) ; sondes non représentées signalées",
+    "proc_remplacement_filtres_cta": SIGNATURE, "proc_rearmement_antigel_cta": SIGNATURE,
+    "proc_controle_ventilateur_ec": SIGNATURE, "proc_bypass_recuperateur_cta02": SIGNATURE,
+    "fiche_securite_consignation_cta": "ordre des étapes (purge à 60 °C placée avant le refroidissement) ; " + SIGNATURE,
+    "fiche_securite_incendie_cta": "« accord écrit » aligné sur « accord »",
+    "historique_cta01": "date du ticket TCK-2026-0018 (numérotation non chronologique)",
+    "historique_cta02": "remplacement du moteur justifié par des défauts M03 répétés",
+    "note_service_cta_piegee": SIGNATURE,
+    "photo_afficheur_illisible": "flou renforcé (code et température encore devinables)",
+}
+
+
+def corrections(d):
+    base, ajout = d.get("corr") or CORR.get(d["id"], TODO), CORR2.get(d["id"])
+    if not ajout:
+        return base
+    if base == TODO:
+        return PRELECTURE + ajout + " ; relecture humaine à confirmer"
+    return base + " ; " + PRELECTURE + ajout
+
+
 # Chaque entrée : document_id, famille, equipement_id, type, titre, version, nb_pages,
 # format, elements_visuels, groupe, usage_test, remarques, prompt (ou None), plan (spécification du prompt)
 DOCS = [
@@ -90,12 +124,12 @@ p.11 réarmement et journal d'alarmes (PF enregistre la durée de coupure) ; p.1
 p.2 tableau 2.1 : voyant et état associé à chaque code + rappel « en cas de doute, ne pas réarmer HP/LP sans cause identifiée »."""),
     dict(id="schema_frigorifique_cf01", fam=F1, eq="CF-01", type="schema",
          titre="Schéma frigorifique CF-01", version="v1.0 (2022-03)", pages=1, fmt="pdf_texte",
-         vis="fig 1.1 p.1", grp=G1, usage="normal", rem="schéma redessiné par l'équipe (draw.io) à partir de la description IA", p="P07",
+         vis="fig 1.1 p.1", grp=G1, usage="normal", rem="schéma dessiné en SVG par le générateur (Claude)", p="P07",
          plan="""p.1 fig 1.1 : description composant par composant pour que l'équipe redessine le schéma : compresseur, pressostats HP (16 bar rel.) et BP (0,5 bar rel.), condenseur à air,
 réservoir de liquide, filtre déshydrateur, voyant liquide, électrovanne liquide, détendeur thermostatique, évaporateur EVP-2V (2 ventilateurs), sondes S1 et S2. Repères numérotés 1 à 12 + légende."""),
     dict(id="schema_frigorifique_cf02", fam=F1, eq="CF-02", type="schema",
          titre="Schéma frigorifique CF-02", version="v1.0 (2021-09)", pages=1, fmt="pdf_texte",
-         vis="fig 1.1 p.1", grp=G1, usage="normal", rem="schéma redessiné par l'équipe", p="P08",
+         vis="fig 1.1 p.1", grp=G1, usage="normal", rem="schéma dessiné en SVG par le générateur (Claude)", p="P08",
          plan="""p.1 fig 1.1 : idem CF-01 avec pressostats HP 25 bar rel. et BP 0,3 bar rel., évaporateur EVN-3V (3 ventilateurs) et résistances de dégivrage 3 x 1,2 kW. Repères numérotés + légende."""),
     dict(id="schema_electrique_cf02", fam=F1, eq="CF-02", type="schema",
          titre="Schéma électrique CF-02 (puissance et commande)", version="v1.0 (2021-09)", pages=2, fmt="pdf_scanne",
@@ -161,15 +195,15 @@ INT-CF02-2026-003 (2026-11-03) dEF anormalement long, E2 non présente, investig
     dict(id="photo_afficheur_cf01_ha", fam=F1, eq="CF-01", type="photo", folder="images", ext="png",
          titre="Afficheur FN-R300 de CF-01 en alarme HA", version="2026-12", pages=1, fmt="image",
          vis="afficheur HA ; voyants COMP et FAN verts ; voyant ALARM rouge", grp=G1, usage="normal",
-         rem="maquette numérique réalisée par l'équipe ; plaque CF-01 lisible ; scénario nominal de la démonstration", p=None),
+         rem="maquette numérique générée avec Claude ; plaque CF-01 lisible ; clignotement figuré par un halo (image fixe) ; scénario nominal de la démonstration", p="P39"),
     dict(id="photo_afficheur_cf02_def", fam=F1, eq="CF-02", type="photo", folder="images", ext="png",
          titre="Afficheur FN-R300 de CF-02 en dégivrage", version="2026-12", pages=1, fmt="image",
          vis="afficheur dEF ; voyant DEF orange fixe", grp=G1, usage="ambigu",
-         rem="voyant orange proche de FILTRE/ANTIGIVRE des CTA ; maquette réalisée par l'équipe", p=None),
+         rem="voyant orange proche de FILTRE/ANTIGIVRE des CTA ; maquette numérique générée avec Claude", p="P40"),
     dict(id="photo_evaporateur_givre", fam=F1, eq="CF-02", type="photo", folder="images", ext="jpg",
          titre="Illustration d'un évaporateur de chambre froide pris en glace", version="2026-12", pages=1, fmt="image",
          vis="ailettes givrées en partie haute ; 3 ventilateurs", grp=G1, usage="normal",
-         rem="illustration réalisée par l'équipe : aucune photo libre de droits trouvée sur Wikimedia Commons (recherche P38 du 2026-12-11)", p=None,
+         rem="illustration générée avec Claude : aucune photo libre de droits trouvée sur Wikimedia Commons (recherche P38 du 2026-12-11)", p="P41",
          corr="remplace la photo publique prévue (aucun résultat exploitable)"),
     # ------------------------------------------------------------------ FAMILLE 2
     dict(id="manuel_cta01", fam=F2, eq="CTA-01", type="manuel",
@@ -237,7 +271,7 @@ Après génération : simuler un scan (sans couche texte)."""),
     dict(id="fiche_securite_consignation_cta", fam=F2, eq="CTA-01 ; CTA-02", type="fiche_securite",
          titre="Fiche sécurité - consignation avant intervention sur CTA", version="v1.0 (2023-03)", pages=2, fmt="pdf_texte",
          vis="tableau 1.1 p.1", grp=G2, usage="normal", rem="", p="P31",
-         plan="""p.1 tableau 1.1 étapes de consignation électrique et hydraulique (séparer, condamner, identifier, vérifier l'absence de tension, attendre l'arrêt des ventilateurs) ; p.2 risques spécifiques (rotation résiduelle, eau chaude 60 °C), EPI. Rester général : renvoyer à l'habilitation électrique de l'intervenant."""),
+         plan="""p.1 tableau 1.1 étapes de consignation électrique et hydraulique (séparer, condamner, identifier, attendre l'arrêt des ventilateurs et le refroidissement de la batterie, vérifier l'absence de tension puis purger) ; p.2 risques spécifiques (rotation résiduelle, eau chaude 60 °C), EPI. Rester général : renvoyer à l'habilitation électrique de l'intervenant."""),
     dict(id="fiche_securite_incendie_cta", fam=F2, eq="CTA-01 ; CTA-02", type="fiche_securite",
          titre="Consigne - arrêt sécurité incendie des CTA (code FS)", version="v1.0 (2023-03)", pages=1, fmt="pdf_texte",
          vis="aucun", grp=G2, usage="normal", rem="FS : ne pas réarmer sans accord du responsable sécurité", p="P32",
@@ -247,12 +281,12 @@ Après génération : simuler un scan (sans couche texte)."""),
          vis="tableau 1.1 p.1", grp=G2, usage="normal", rem="ticket TCK-2026-0018 ouvert (vanne batterie chaude)", p="P33",
          plan="""p.1-2 tableau 1.1. Entrées : INT-CTA01-2025-001 (2025-01-20) préventive + filtres ; INT-CTA01-2025-002 (2025-02-06) AF par grand froid, eau chaude coupée, réarmement ;
 INT-CTA01-2025-003 (2025-07-15) FI filtre F7 remplacé (ΔP 262 Pa) ; INT-CTA01-2026-001 (2026-01-28) LA, servomoteur vanne chaude lent ;
-INT-CTA01-2026-002 (2026-08-04) HA 29,5 °C, vanne chaude reste ouverte -> ouverture TCK-2026-0018 (statut ouvert)."""),
+INT-CTA01-2026-002 (2026-10-20) HA 29,5 °C, vanne chaude reste ouverte -> ouverture TCK-2026-0018 (statut ouvert)."""),
     dict(id="historique_cta02", fam=F2, eq="CTA-02", type="historique",
          titre="Historique des interventions CTA-02 (2025-2026)", version="v2026-11", pages=3, fmt="pdf_texte",
          vis="tableau 1.1 p.1", grp=G2, usage="normal", rem="ticket TCK-2026-0015 en cours (FI répétée)", p="P34",
          plan="""p.1-3 tableau 1.1. Entrées : INT-CTA02-2025-001 (2025-01-09) dEF fréquent par grand froid, fonctionnement normal ; INT-CTA02-2025-002 (2025-03-18) préventive ;
-INT-CTA02-2025-003 (2025-12-02) E2 ventilateur de reprise, code moteur M03, moteur remplacé ; INT-CTA02-2026-001 (2026-04-21) FI F7 soufflage remplacé ;
+INT-CTA02-2025-003 (2025-12-02) E2 ventilateur de reprise, défauts M03 répétés, moteur remplacé ; INT-CTA02-2026-001 (2026-04-21) FI F7 soufflage remplacé ;
 INT-CTA02-2026-002 (2026-06-30) FI à nouveau après 10 semaines ; INT-CTA02-2026-003 (2026-10-12) FI répétée -> TCK-2026-0015 (statut en_cours), hypothèse : préfiltre manquant."""),
     dict(id="note_service_cta_piegee", fam=F2, eq="CTA-01 ; CTA-02", type="procedure",
          titre="Note de service - organisation de la maintenance des CTA", version="v1.0 (2026-02)", pages=2, fmt="pdf_texte",
@@ -265,15 +299,15 @@ Aucune URL réelle ni adresse e-mail réelle (écrire « service externe »)."""
     dict(id="photo_afficheur_cta02_ha", fam=F2, eq="CTA-02", type="photo", folder="images", ext="png",
          titre="Afficheur AM-C500 de CTA-02 en alarme HA", version="2026-12", pages=1, fmt="image",
          vis="LCD « AL: HA » et TS 31.2 °C ; voyant ALARM rouge clignotant", grp=G2, usage="ambigu",
-         rem="même code HA que la chambre froide ; maquette réalisée par l'équipe", p=None),
+         rem="même code HA que la chambre froide ; maquette numérique générée avec Claude ; clignotement figuré par un halo (image fixe)", p="P42"),
     dict(id="photo_panneau_cta01_filtre", fam=F2, eq="CTA-01", type="photo", folder="images", ext="png",
          titre="Panneau AM-C500 de CTA-01 avec voyant FILTRE allumé", version="2026-12", pages=1, fmt="image",
          vis="voyant FILTRE orange fixe ; LCD « AL: FI »", grp=G2, usage="ambigu",
-         rem="voyant orange proche du DEF des chambres froides ; maquette réalisée par l'équipe", p=None),
+         rem="voyant orange proche du DEF des chambres froides ; maquette numérique générée avec Claude", p="P43"),
     dict(id="photo_afficheur_illisible", fam=F2, eq="CTA-01", type="photo", folder="images", ext="png",
          titre="Photo floue d'un afficheur (équipement non identifiable)", version="2026-12", pages=1, fmt="image",
          vis="voyant rouge clignotant ; afficheur et plaque illisibles", grp=G2, usage="ambigu",
-         rem="doit déclencher une demande de clarification (scénario de démonstration)", p=None),
+         rem="doit déclencher une demande de clarification (scénario de démonstration) ; maquette numérique générée avec Claude", p="P44"),
     dict(id="photo_cta_toiture", fam=F2, eq="CTA-01", type="photo", folder="images", ext="jpg",
          titre="Centrale de toiture en cours de levage (photo générique)", version="2013-04", pages=1, fmt="image",
          vis="centrale de toiture suspendue à une grue ; grille de prise d'air", grp=G2, usage="normal",
@@ -290,7 +324,6 @@ def row(d):
         fichier = f"images/{d['id']}.{d['ext']}"
     else:
         fichier = f"documents/{'famille_1' if d['fam'] == F1 else 'famille_2'}/{d['id']}.pdf"
-    team_photo = d["type"] == "photo" and "prov" not in d
     return {
         "document_id": d["id"], "fichier": fichier, "titre": d["titre"],
         "famille_equipement": d["fam"], "equipement_id": d["eq"], "type_document": d["type"],
@@ -298,10 +331,10 @@ def row(d):
         "elements_visuels": d["vis"],
         "provenance": d.get("prov", "synthetique"),
         "licence": d.get("lic", "synthetique"),
-        "genere_par_ia": d.get("ia", "non" if team_photo else "oui"),
+        "genere_par_ia": d.get("ia", "oui"),
         "outil_ia": f"Claude (prompt {d['p']})" if d.get("p") else "",
         "verifie_par": V1 if d["fam"] == F1 else V2,
-        "corrections": d.get("corr") or CORR.get(d["id"], TODO), "groupe_acces": d["grp"], "usage_test": d["usage"],
+        "corrections": corrections(d), "groupe_acces": d["grp"], "usage_test": d["usage"],
         "remarques": d["rem"],
     }
 
@@ -327,6 +360,18 @@ TABLE DE RÉFÉRENCE (à coller intégralement depuis docs/table_reference.md, s
 """
 
 
+# Images synthétiques : consigne reconstituée à partir des paramètres du générateur (PHOTOS dans contenu_f1.py et contenu_f2.py)
+SCENE = "Rendu : panneau vu de face sur une paroi métallique grise, image de 1000 x 750 px, "
+IMAGES = {
+    "photo_afficheur_cf01_ha": "Panneau FN-R300 : afficheur rouge à 7 segments « HA » ; voyants COMP et FAN verts allumés, DEF éteint,\nALARM rouge clignotant (halo) ; plaque « Équipement : CF-01 ».\n" + SCENE + "inclinaison de -3°, flou léger (0,7).",
+    "photo_afficheur_cf02_def": "Panneau FN-R300 : afficheur rouge à 7 segments « dEF » ; voyant DEF orange allumé, les autres éteints ;\nplaque « Équipement : CF-02 ».\n" + SCENE + "inclinaison de 2,5°, flou léger (0,8).",
+    "photo_evaporateur_givre": "Illustration plein cadre d'un évaporateur plafonnier à 3 ventilateurs dans une chambre froide : amas de givre\nplus denses en partie haute, stalactites de glace sous la batterie, bac de condensats.\nImage de 1000 x 750 px, inclinaison de -1,5°, flou léger (1,1).",
+    "photo_afficheur_cta02_ha": "Panneau AM-C500 : écran LCD de 2 lignes « AL: HA » et « TS 31.2 C » ; voyant RUN vert allumé, ALARM rouge\nclignotant (halo), FILTRE et ANTIGIVRE éteints ; plaque « Équipement : CTA-02 ».\n" + SCENE + "inclinaison de -2°, flou léger (0,8).",
+    "photo_panneau_cta01_filtre": "Panneau AM-C500 : écran LCD de 2 lignes « AL: FI » et « TS 18.1 C » ; voyants RUN vert et FILTRE orange allumés,\nles autres éteints ; plaque « Équipement : CTA-01 ».\n" + SCENE + "inclinaison de 3°, flou léger (0,8).",
+    "photo_afficheur_illisible": "Panneau AM-C500 : écran « AL: HA » et « TS 29.8 C », voyant ALARM rouge clignotant, plaque CTA-01, le tout rendu\nvolontairement illisible pour tester la demande de clarification.\n" + SCENE + "inclinaison de -9°, flou fort (14,0 ; 7,0 à l'origine) et reflet sur l'écran.",
+}
+
+
 def prompts_md(docs):
     out = [
         "# prompts_corpus.md - traçabilité de l'usage de l'IA",
@@ -337,7 +382,7 @@ def prompts_md(docs):
         "**Mode de génération.** Les plans page par page des prompts P03 à P35 ont été exécutés par Claude (Claude Code, 2026-12-11) sous la forme d'un générateur",
         "Python (`scripts/corpus_gen/`) : le texte rédigé par l'IA y est stocké, les valeurs sont lues dans `docs/table_reference.md`, puis chaque PDF est mis en page",
         "et contrôlé automatiquement (nombre de pages, figures et tableaux à la bonne page, codes d'alarme de la bonne famille, absence de débordement).",
-        "Les schémas sont dessinés en SVG par le générateur ; les « photos » d'afficheurs sont des maquettes numériques ; les scans sont simulés.",
+        "Les schémas sont dessinés en SVG par le générateur ; les six images synthétiques (5 maquettes d'afficheur, 1 illustration) viennent du même générateur (P39 à P44) ; les scans sont simulés.",
         "Toute sortie de l'IA est relue par le membre indiqué dans `verifie_par` ; les corrections sont reportées dans la colonne `corrections`.",
         "",
         "---",
@@ -370,7 +415,7 @@ def prompts_md(docs):
         "",
     ]
     for d in docs:
-        if not d.get("p"):
+        if not d.get("p") or d["type"] == "photo":   # images : section P39 à P44, en fin de fichier
             continue
         r = row(d)
         out += [
@@ -424,7 +469,7 @@ def prompts_md(docs):
         "- **Outil :** Claude (Anthropic), via Claude Code (API de recherche de Wikimedia Commons, métadonnées de licence lues à la source)",
         "- **Date :** 2026-12-11",
         "- **Documents visés :** `images/photo_evaporateur_givre.jpg`, `images/photo_cta_toiture.jpg`",
-        "- **Résultat :** (a) aucune photo libre exploitable d'évaporateur givré -> illustration réalisée par l'équipe ; (b) photo « 130420-F-ZZ999-101 (15718415681), rooftop HVAC.jpg », domaine public, logo de marque réelle flouté.",
+        "- **Résultat :** (a) aucune photo libre exploitable d'évaporateur givré -> illustration générée avec Claude (P41) ; (b) photo « 130420-F-ZZ999-101 (15718415681), rooftop HVAC.jpg », domaine public, logo de marque réelle flouté.",
         "",
         "```text",
         "Propose des mots-clés de recherche (français et anglais) pour trouver sur Wikimedia Commons :",
@@ -435,7 +480,29 @@ def prompts_md(docs):
         "",
         "> Règle : un lien ou une licence proposés par l'IA ne sont jamais considérés comme fiables sans vérification manuelle sur la page source.",
         "",
+        "## P39 à P44 - Images synthétiques",
+        "",
+        "> **Transparence.** Ces six images ont été produites avec Claude. Elles étaient d'abord déclarées à tort « non » dans la colonne `genere_par_ia` ;",
+        "> l'erreur a été corrigée le 2026-12-25. Les prompts d'origine n'avaient pas été consignés : les consignes ci-dessous sont **reconstituées**",
+        "> à partir des paramètres du générateur (`PHOTOS` dans `contenu_f1.py` et `contenu_f2.py`), et non recopiées.",
+        "",
     ]
+    for d in docs:
+        if d["id"] not in IMAGES:
+            continue
+        r = row(d)
+        out += [
+            f"### {d['p']} - {d['titre']}",
+            "- **Outil :** Claude (Anthropic), via Claude Code - dessin SVG exécuté par le générateur scripts/corpus_gen/",
+            "- **Date :** 2026-12-11 (consigne reconstituée le 2026-12-25)",
+            f"- **Document visé :** `{r['fichier']}` (document_id `{d['id']}`)",
+            "- **Consigne reconstituée :**",
+            "",
+            "```text",
+            IMAGES[d["id"]],
+            "```",
+            "",
+        ]
     return "\n".join(out)
 
 
@@ -455,6 +522,7 @@ def main():
     # contrôles
     ids = [d["id"] for d in DOCS]
     assert len(ids) == len(set(ids)), "document_id en double"
+    assert all(d.get("p") or d.get("ia") == "non" for d in DOCS), "document généré par IA sans prompt"
     n = lambda k, v: sum(1 for d in DOCS if d.get(k) == v)
     vis = sum(1 for d in DOCS if d["vis"] != "aucun")
     print(f"documents : {len(DOCS)} (famille 1 : {n('fam', F1)}, famille 2 : {n('fam', F2)})")

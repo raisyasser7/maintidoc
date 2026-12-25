@@ -21,7 +21,9 @@ def main():
     lien = OUT / f"{NOM}_LienGitHub.txt"
     if not lien.exists():
         lien.write_text("https://github.com/raisyasser7/maintidoc\n", encoding="utf-8")
-    shutil.copy2(ROOT / "README.md", OUT / "README.md")
+    # Le README du livrable 1 lui est propre : celui de la racine décrit la version courante du dépôt.
+    if not (OUT / "README.md").exists():
+        sys.exit("README.md du livrable 1 absent")
 
     if CORPUS_OUT.exists():
         shutil.rmtree(CORPUS_OUT)

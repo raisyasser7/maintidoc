@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import hashlib
 import re
+from contextlib import contextmanager
+from pathlib import Path
 
 import numpy as np
 from PIL import Image
@@ -75,6 +77,19 @@ def _tenseur(sortie):
     return sortie if hasattr(sortie, "float") else sortie.pooler_output
 
 
+@contextmanager
+def _sentencepiece_chemins_accentues():
+    """Sous Windows, sentencepiece n'ouvre pas un fichier dont le chemin contient des accents.
+    Le temps du chargement, Python lit le fichier et en transmet le contenu."""
+    from sentencepiece import SentencePieceProcessor as SPP
+    origine = SPP.LoadFromFile
+    SPP.LoadFromFile = lambda self, fichier: self.LoadFromSerializedProto(Path(fichier).read_bytes())
+    try:
+        yield
+    finally:
+        SPP.LoadFromFile = origine
+
+
 class EncodeurSiglip:
     nom, dim = "siglip", 768
 
@@ -85,7 +100,8 @@ class EncodeurSiglip:
         self.dev = _device()
         self.torch = torch
         self.model = AutoModel.from_pretrained(repo, revision=rev, cache_dir=CACHE).to(self.dev).eval()
-        self.proc = AutoProcessor.from_pretrained(repo, revision=rev, cache_dir=CACHE)
+        with _sentencepiece_chemins_accentues():
+            self.proc = AutoProcessor.from_pretrained(repo, revision=rev, cache_dir=CACHE)
 
     def encoder_textes(self, textes: list[str]) -> np.ndarray:
         out = []

@@ -32,7 +32,7 @@ class MinioStore:
     def __init__(self):
         from minio import Minio
         self.bucket = env("MINIO_BUCKET", "maintidoc-elements")
-        self.client = Minio(env("MINIO_ENDPOINT", "localhost:9000"), access_key=env("MINIO_ROOT_USER"),
+        self.client = Minio(env("MINIO_ENDPOINT", "127.0.0.1:9000"), access_key=env("MINIO_ROOT_USER"),
                             secret_key=env("MINIO_ROOT_PASSWORD"), secure=False)
         if not self.client.bucket_exists(self.bucket):
             self.client.make_bucket(self.bucket)   # bucket privé : servi uniquement via l'API (C3)

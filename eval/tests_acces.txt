@@ -9,4 +9,9 @@ tests/test_acces.py::test_responsable_voit_les_deux_familles_et_le_document_pieg
 tests/test_acces.py::test_utilisateur_inconnu_refuse PASSED
 tests/test_acces.py::test_api_image_et_page_interdites_renvoient_403 PASSED
 tests/test_acces.py::test_api_search_filtre_par_utilisateur PASSED
-================== 11 passed, 1 warning in 82.06s (0:01:22) ===================
+tests/test_api_photo.py::test_photo_illisible_refusee[texte] PASSED
+tests/test_api_photo.py::test_photo_illisible_refusee[vide] PASSED
+tests/test_api_photo.py::test_photo_illisible_refusee[tronquee] PASSED
+tests/test_api_photo.py::test_photo_valide_acceptee PASSED
+tests/test_encodeurs.py::test_sentencepiece_chemin_accentue PASSED
+================== 16 passed, 1 warning in 93.62s (0:01:33) ===================

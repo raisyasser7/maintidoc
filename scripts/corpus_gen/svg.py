@@ -150,7 +150,7 @@ def circuit_frigo(eq, big=False):
     b += PL([(515, 210), (515, 130)])
     b += PL([(690, 100), (740, 100), (740, 370), (100, 370), (100, 320)])  # aspiration
     b += T(420, 388, f"Fluide {fl} - aspiration (retour compresseur)", 11, color=GREY)
-    b += L(525, 270, 525, 130, arrow=False, dash="3 3", color=GREY)
+    b += PL([(575, 270), (575, 130)], arrow=False, dash="3 3", color=GREY)  # S2 : passe à droite du détendeur
     return svg(760, 400, b)
 
 
@@ -256,12 +256,12 @@ def logigramme(etapes, w=620):
     return svg(w, y + 10, b)
 
 
-def schema_unifilaire(titre, branches):
-    """Schéma électrique simplifié en échelle : branches = [(repère, [éléments...], charge)]."""
+def schema_unifilaire(titre, branches, rails=("L", "N")):
+    """Schéma électrique simplifié en échelle : branches = [(repère, [éléments...], charge)], rails = (gauche, droite)."""
     n = len(branches)
     h = 70 + n * 52
     b = T(380, 22, titre, 13, weight="bold") + L(40, 40, 40, h - 20, arrow=False, sw=2.4) + L(720, 40, 720, h - 20, arrow=False, sw=2.4)
-    b += T(40, 36, "L / +24 V", 10) + T(720, 36, "N / 0 V", 10)
+    b += T(40, 36, rails[0], 10) + T(720, 36, rails[1], 10)
     for i, (rep, elems, charge) in enumerate(branches):
         y = 70 + i * 52
         b += L(40, y, 720, y, arrow=False, sw=1.2) + T(52, y - 6, rep, 10, anchor="start", color=BLUE, weight="bold")

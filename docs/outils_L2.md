@@ -56,6 +56,8 @@ Les modèles sont téléchargés au premier lancement dans `.cache/huggingface/`
   (Docker Hub : dépôt introuvable ; quay.io : accès refusé, constaté le 2026-12-11). Nous utilisons
   l'image gratuite de Chainguard, compilée depuis les sources de MinIO, **figée par son empreinte
   (digest)**. L'outil imposé est conservé : seule la provenance de l'image change.
+- **Ports.** Qdrant (sans mot de passe), PostgreSQL et MinIO n'écoutent que sur `127.0.0.1`. Utiliser cette
+  adresse et non `localhost` : sous Windows, `localhost` essaie d'abord IPv6 et perd environ 2 s par requête.
 - **Qdrant.** La version du serveur suit celle du client (1.20.x) pour éviter les incompatibilités
   d'API. La télémétrie est désactivée (`QDRANT__TELEMETRY_DISABLED`).
 - **PyMuPDF** est sous licence AGPL-3.0, compatible avec un dépôt public de projet académique. Un

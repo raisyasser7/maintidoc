@@ -3,7 +3,8 @@
 Pages : les 7 pages des 3 documents scannés du corpus (format pdf_scanne), rastérisées à 200 dpi.
 Qualité : CER et WER par rapport à la vérité terrain (eval/verite_ocr), et rappel des « termes
 critiques » (valeurs numériques, codes d'alarme, unités) : une erreur sur « +15 °C » est plus grave
-qu'une erreur sur un article. Temps par page, mémoire (RAM du processus, VRAM GPU), licence.
+qu'une erreur sur un article. Temps par page, licence, VRAM GPU et RAM maximale ajoutée : modèle
+compris, et programmes lancés par Python compris (Tesseract tourne dans son propre processus).
 Sortie : lignes OCR de eval/benchmark_outils.csv + eval/benchmark_ocr_detail.csv
 Usage : python scripts/benchmark_ocr.py
 """
@@ -12,6 +13,7 @@ from __future__ import annotations
 import csv
 import re
 import sys
+import threading
 import time
 import unicodedata
 from pathlib import Path
@@ -75,6 +77,33 @@ def pages_scannees():
             yield d.document_id, page.number + 1, img, ref
 
 
+class PicRam(threading.Thread):
+    """Relève toutes les 5 ms la RAM du processus et de ses enfants ; garde le maximum."""
+
+    def __init__(self):
+        super().__init__(daemon=True)
+        self.proc, self.fin = psutil.Process(), threading.Event()
+        self.depart = self.pic = self.mesurer()
+
+    def mesurer(self) -> int:
+        total = self.proc.memory_info().rss
+        for p in self.proc.children(recursive=True):
+            try:
+                total += p.memory_info().rss
+            except psutil.Error:                   # programme terminé entre-temps
+                pass
+        return total
+
+    def run(self):
+        while not self.fin.wait(0.005):
+            self.pic = max(self.pic, self.mesurer())
+
+    def arreter(self) -> float:
+        self.fin.set()
+        self.join()
+        return (self.pic - self.depart) / 2**20
+
+
 def main():
     import torch
     import easyocr
@@ -84,20 +113,20 @@ def main():
     VERSIONS["tesseract"] = f"Tesseract {pytesseract.get_tesseract_version()}"
     VERSIONS["easyocr"] = f"EasyOCR {easyocr.__version__} (GPU {'oui' if torch.cuda.is_available() else 'non'})"
     pages = list(pages_scannees())
-    proc = psutil.Process()
     detail, synthese = [], []
     for moteur, fn in MOTEURS.items():
+        ram = PicRam()                             # avant la chauffe : compte aussi le modèle chargé
+        ram.start()
         fn(pages[0][2])                            # chauffe : chargement des modèles hors chronométrage
         if torch.cuda.is_available():
             torch.cuda.reset_peak_memory_stats()
-        rss0, rss_max, t_total = proc.memory_info().rss, 0, 0.0
+        t_total = 0.0
         cer_n = cer_d = wer_n = wer_d = 0
         rappels = []
         for doc_id, p, img, ref in pages:
             t0 = time.perf_counter()
             hyp = fn(img)
             t_total += time.perf_counter() - t0
-            rss_max = max(rss_max, proc.memory_info().rss)
             r, h = normaliser(ref), normaliser(hyp)
             ce, we = levenshtein(r, h), levenshtein(r.split(), h.split())
             cer_n, cer_d, wer_n, wer_d = cer_n + ce, cer_d + len(r), wer_n + we, wer_d + len(r.split())
@@ -107,13 +136,14 @@ def main():
                                wer=round(we / max(len(r.split()), 1), 3), rappel_termes_critiques=round(rt, 3),
                                secondes=round(time.perf_counter() - t0, 2)))
             print(f"{moteur:9s} {doc_id:28s} p.{p}  CER {ce / max(len(r), 1):.3f}  termes {rt:.2f}")
+        ram_mo = ram.arreter()
         vram = torch.cuda.max_memory_allocated() / 2**30 if (torch.cuda.is_available() and moteur == "easyocr") else 0
         synthese.append(dict(
             composant="OCR", option=VERSIONS[moteur],
             qualite=(f"CER {cer_n / cer_d:.1%} ; WER {wer_n / wer_d:.1%} ; termes critiques "
                      f"{sum(rappels) / len(rappels):.1%} (7 pages, 3 documents scannés)"),
             temps=f"{t_total / len(pages):.1f} s/page ({t_total:.0f} s pour les 7 pages)",
-            memoire=f"RAM +{max(rss_max - rss0, 0) / 2**20:.0f} Mo" + (f" ; VRAM {vram:.2f} Go" if vram else ""),
+            memoire=f"RAM max +{ram_mo:.0f} Mo" + (f" ; VRAM {vram:.2f} Go" if vram else ""),
             licence=LICENCES[moteur], cer=cer_n / cer_d, termes=sum(rappels) / len(rappels)))
 
     # Critère principal : rappel des termes critiques (valeurs, codes), puis CER.

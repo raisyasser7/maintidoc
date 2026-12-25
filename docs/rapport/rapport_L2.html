@@ -44,6 +44,8 @@
   .shot img { max-width: 100%; max-height: 92mm; border: 1px solid #b9c6d6; }
   .veille h1 { font-size: 15pt; }
   .veille { font-size: 9.6pt; }
+  h1 { break-after: avoid; }
+  .bloc { break-inside: avoid; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
 <script>
@@ -66,7 +68,7 @@
       <tr><th>Membres</th><td>Mohamed Amine FARIH · Yasser RAIS</td></tr>
       <tr><th>Dépôt Git</th><td><a href="https://github.com/raisyasser7/maintidoc">https://github.com/raisyasser7/maintidoc</a> · tag <code>v0.2-L2</code></td></tr>
       <tr><th>Document joint</th><td><code>L2_MaintiDoc_FARIH-RAIS_Veille.pdf</code> (veille RAG, 11 sources)</td></tr>
-      <tr><th>Version du rapport</th><td>v2.0 (2026-12)</td></tr>
+      <tr><th>Version du rapport</th><td>v2.1 (2026-12-25) : corpus corrigé, mesures refaites</td></tr>
     </table>
     <p class="small">Marques (FrigoNord, AéroMaroc), utilisateurs, tickets et historiques sont fictifs. À ce stade, MaintiDoc <b>retrouve</b> des passages, tableaux, figures et pages ; il ne <b>génère</b> encore aucune réponse (le modèle vision-langage arrive en semaine 3).</p>
   </div>
@@ -84,7 +86,7 @@
   <li>Difficultés rencontrées et répartition du travail</li>
 </ol>
 <p><b>Annexes :</b> A. Résultat question par question · B. Exemple d'élément indexé · C. Sortie des tests d'accès</p>
-<div class="note"><b>Reproductibilité.</b> Tous les chiffres de ce rapport sont lus dans les fichiers produits par les scripts du dépôt (<code>data/ingestion_resume.json</code>, <code>eval/metriques.json</code>, <code>eval/resultats_evaluation.csv</code>, <code>eval/benchmark_outils.csv</code>) au moment de la génération du PDF ; aucun n'est recopié à la main. Les commandes pour les rejouer depuis un clone neuf figurent dans le <code>README.md</code>. Les outils, versions et licences sont détaillés dans <code>docs/outils_L2.md</code>.</div>
+<div class="note"><b>Reproductibilité.</b> Les tableaux de résultats de ce rapport sont lus dans les fichiers produits par les scripts du dépôt (<code>data/ingestion_resume.json</code>, <code>eval/metriques.json</code>, <code>eval/resultats_evaluation.csv</code>, <code>eval/benchmark_outils.csv</code>) au moment de la génération du PDF. Les chiffres cités dans le texte ont été relus avec ces fichiers. Les commandes pour les rejouer depuis un clone neuf figurent dans le <code>README.md</code>. Les outils, versions et licences sont détaillés dans <code>docs/outils_L2.md</code>.</div>
 
 <!-- ======================================================== 1 -->
 <h1>1. Architecture réalisée et écarts par rapport au livrable 1</h1>
@@ -100,8 +102,17 @@
 <tr><td>Image MinIO</td><td>Image officielle</td><td>Les images officielles <code>minio/minio</code> ne sont plus publiées ; image <code>cgr.dev/chainguard/minio</code> figée par empreinte (AGPLv3, même code serveur).</td></tr>
 <tr><td>Métadonnées</td><td>PostgreSQL</td><td>PostgreSQL 16.4, table <code>elements</code> (colonnes clés + JSONB). Les mêmes métadonnées sont copiées dans le payload Qdrant pour le filtrage.</td></tr>
 <tr><td>Authentification</td><td>Comptes fictifs</td><td>Simulée par l'en-tête <code>X-Utilisateur</code> et <code>config/utilisateurs.yaml</code> (5 utilisateurs, 3 groupes). Un vrai jeton (OIDC) est hors du périmètre du prototype.</td></tr>
+<tr><td>Accès réseau aux bases</td><td>Non précisé</td><td>Ports de Qdrant, PostgreSQL et MinIO ouverts sur <code>127.0.0.1</code> seulement : Qdrant n'a pas de mot de passe, un accès direct contournerait le contrôle d'accès de l'API.</td></tr>
 <tr><td>VLM, LangGraph, MCP</td><td>Semaines 3 et 4</td><td>Non commencés, comme prévu au planning du livrable 1.</td></tr>
 </table>
+
+<h2>1.1 Changements du corpus et de l'inventaire depuis le livrable 1</h2>
+<ul>
+<li><b>Déclaration IA corrigée.</b> Six images étaient déclarées « non générées par IA » (<code>photo_afficheur_cf01_ha</code>, <code>photo_afficheur_cf02_def</code>, <code>photo_evaporateur_givre</code>, <code>photo_afficheur_cta02_ha</code>, <code>photo_panneau_cta01_filtre</code>, <code>photo_afficheur_illisible</code>). Elles ont été produites avec Claude : <code>genere_par_ia</code> vaut maintenant « oui » et renvoie aux prompts P39 à P44.</li>
+<li><b>Documents corrigés</b> après une prélecture par IA : ordre des étapes de la consignation CTA, date du ticket TCK-2026-0018, repères des schémas électriques et frigorifiques, cartouches de signature, flou de la photo illisible. Le détail est dans la colonne <code>corrections</code> de l'inventaire.</li>
+<li><b>Reste à faire.</b> La relecture humaine de 22 documents est encore marquée « à confirmer » dans l'inventaire.</li>
+</ul>
+<p>Les groupes d'accès n'ont pas changé. L'ingestion, les benchmarks et l'évaluation ont été refaits le 2026-12-25 sur ce corpus.</p>
 
 <!-- ======================================================== 2 -->
 <h2>2. Résumé de la veille (document complet : <code>L2_MaintiDoc_FARIH-RAIS_Veille.pdf</code>)</h2>
@@ -121,7 +132,7 @@
 <h2>3.3 Métadonnées et résultats</h2>
 <p>Chaque élément porte les métadonnées de l'inventaire (<code>document_id</code>, version, famille, <code>equipement_id</code>, type de document, <code>groupes_acces</code>, usage de test) et celles de l'extraction (page, type d'élément, <code>element_id</code>, source d'extraction, chemins MinIO de l'image et de la page, version d'index). Un exemple complet figure en annexe B.</p>
 {{INGESTION}}
-<p>Le script <code>scripts/verifier_ingestion.py</code> compare les figures et tableaux attendus d'après l'inventaire avec les éléments réellement extraits : <b>85 éléments contrôlés, 0 écart</b>. L'extraction et l'OCR représentent l'essentiel du temps ; l'encodage lui-même ne prend que quelques secondes sur la RTX 4060.</p>
+<p>Le script <code>scripts/verifier_ingestion.py</code> compare les figures et tableaux attendus d'après l'inventaire avec les éléments réellement extraits : <b>85 éléments contrôlés, 0 écart</b>. L'extraction et l'OCR représentent l'essentiel du temps ; l'encodage est bien plus court. Ces durées ont été relevées sur un PC portable en mode d'alimentation silencieux, avec d'autres programmes ouverts : elles varient fortement d'un lancement à l'autre (182 s au total lors de la première mesure, le 2026-12-11).</p>
 
 <!-- ======================================================== 4 -->
 <h1 class="first">4. Indexation et recherche multimodale</h1>
@@ -137,7 +148,7 @@
 <h2>4.3 Benchmarks des outils non fixés</h2>
 <p>Le cahier des charges ne fixe ni l'OCR ni l'encodeur texte-image : deux options ont été comparées pour chacun, sur nos données, selon quatre critères (qualité, temps, mémoire, licence). <b>OCR</b> : vérité terrain = texte des 7 pages scannées, relevé à partir des sources des documents (<code>eval/verite_ocr/</code>) ; mesures de CER, WER et rappel des termes critiques (codes d'alarme, valeurs, unités). <b>Encodeurs</b> : 20 questions en français visant une figure précise et 6 photos d'afficheurs (<code>eval/requetes_figures.csv</code>) ; mesure du nombre de requêtes dont la figure attendue est dans le top 5.</p>
 {{BENCHMARK}}
-<p><b>Lecture.</b> Les CER restent élevés pour les deux OCR, car nos scans simulés comportent des schémas électriques dont les étiquettes courtes sont dispersées ; c'est le rappel des <b>termes critiques</b> qui compte pour la recherche, et EasyOCR y gagne nettement sur les schémas. Son coût (VRAM ~2 Go, quelques secondes de plus) n'intervient qu'à l'ingestion. Pour les encodeurs, les deux modèles retrouvent toutes les photos ; SigLIP est meilleur sur les questions en français, ce qui est notre cas d'usage principal. Licences compatibles dans les deux cas (Apache 2.0) ; la licence du CLIP ViT-B/32 d'origine utilisé par M-CLIP n'est pas déclarée sur sa fiche, autre argument contre lui.</p>
+<p><b>Lecture.</b> Les CER restent élevés pour les deux OCR, car nos scans simulés comportent des schémas électriques dont les étiquettes courtes sont dispersées ; c'est le rappel des <b>termes critiques</b> qui compte pour la recherche, et EasyOCR y gagne nettement sur les schémas. Son coût (environ 4 fois plus de temps, plus de RAM et ~2 Go de VRAM) n'intervient qu'à l'ingestion. La RAM indiquée est le maximum ajouté pendant le test, modèle compris ; pour Tesseract, elle inclut le programme externe lancé par Python, oublié dans la première version de ce tableau. Pour les encodeurs, les deux modèles retrouvent toutes les photos ; SigLIP est meilleur sur les questions en français, ce qui est notre cas d'usage principal. Licences compatibles dans les deux cas (Apache 2.0) ; la licence du CLIP ViT-B/32 d'origine utilisé par M-CLIP n'est pas déclarée sur sa fiche, autre argument contre lui.</p>
 
 <!-- ======================================================== 5 -->
 <h1 class="first">5. Contrôle d'accès</h1>
@@ -149,7 +160,7 @@
 </ul>
 <p>Le document piégé (<code>note_service_cta_piegee</code>, tentative d'injection de prompt) est réservé au groupe <code>responsables</code> : un technicien CTA ne peut pas le retrouver, ce qui réduit l'exposition avant même la mise en place des défenses contre l'injection en semaine 4.</p>
 <h2>5.1 Tests automatiques (<code>pytest tests/</code>)</h2>
-<p>Les tests sont autonomes : ils ingèrent 7 vrais documents du corpus dans un Qdrant en mémoire avec un encodeur de test déterministe (ni GPU, ni Docker), puis interrogent le moteur et l'API. <b>11 tests, tous réussis</b> :</p>
+<p>Les tests sont autonomes : ils ingèrent 7 vrais documents du corpus dans un Qdrant en mémoire avec un encodeur de test déterministe (ni GPU, ni Docker), puis interrogent le moteur et l'API. <b>11 tests d'accès, tous réussis</b> (les autres tests vérifient le chargement de SigLIP depuis un dossier accentué et le refus d'une photo illisible) :</p>
 <table class="small">
 <tr><th>Test</th><th>Ce qui est vérifié</th></tr>
 <tr><td>Technicien froid → questions CTA (3 variantes)</td><td>Aucun résultat CTA, même quand la question cite explicitement « CTA-01 » ou <code>manuel_cta01</code>.</td></tr>
@@ -168,10 +179,10 @@
 <h2>6.1 Protocole</h2>
 <p>Le fichier <code>eval/questions_test.csv</code> contient 20 questions : 10 en texte seul, 4 avec photo, 3 <b>ambiguës</b> (codes HA et E1, qui existent dans les deux familles avec des sens différents ; deux avec photo), 1 <b>contradictoire</b> (température de fin de dégivrage de CF-02 : la v2 en vigueur et la v1 obsolète divergent) et 2 questions d'<b>accès</b> (un technicien demande un document qui ne lui est pas autorisé). Il y a donc 6 questions avec photo. Pour chaque question, les éléments attendus sont listés sous la forme <code>document_id p.N</code> ; un résultat est correct si son document et sa page correspondent à l'un d'eux. Le script <code>scripts/evaluer_recherche.py</code> calcule <b>Recall@5</b> (part des questions avec au moins un élément attendu dans le top 5) et <b>MRR@10</b> (moyenne de 1/rang du premier élément attendu dans le top 10, 0 s'il est absent) sur les 18 questions hors accès, et vérifie le refus sur les 2 questions d'accès (bonus).</p>
 <p>Trois configurations sont comparées : <b>texte seul</b> (liste 1), <b>texte + images avec RRF à poids égaux</b> (réglage de départ) et <b>texte + images avec RRF pondérée</b> (configuration retenue).</p>
-{{METRIQUES}}
+<div class="bloc">{{METRIQUES}}</div>
 {{PAR_TYPE}}
 <h2>6.2 Lecture des résultats</h2>
-<p><b>La recherche texte seule est la meilleure sur ce jeu</b> : toutes les questions trouvent un élément attendu dans le top 5, et le premier bon résultat est en moyenne au rang 1 ou 2. La fusion à <b>poids égaux</b> dégrade nettement le classement : les questions ambiguës sortent toutes du top 5 et une question texte (Q07) aussi. La fusion <b>pondérée retenue</b> (photo 0,5, question → image 0) garde le rappel de la recherche texte et ne perd qu'un peu de MRR, entièrement sur les questions avec photo. Le balayage ci-dessous, calculé sur les mêmes listes de candidats, montre que c'est la liste <b>question → image</b> qui apporte le bruit : dès qu'on la coupe, le rappel remonte à 1.</p>
+<p><b>La recherche texte seule est la meilleure sur ce jeu</b> : toutes les questions trouvent un élément attendu dans le top 5, et le premier bon résultat est en moyenne au rang 1 ou 2. La fusion à <b>poids égaux</b> dégrade nettement le classement : les questions ambiguës sortent toutes du top 5 et une question texte (Q07) aussi. La fusion <b>pondérée retenue</b> (photo 0,5, question → image 0) garde le rappel de la recherche texte et ne perd qu'un peu de MRR, entièrement sur les questions avec photo. Le balayage ci-dessous, calculé sur les mêmes listes de candidats, montre que c'est la liste <b>question → image</b> qui apporte le bruit : réduire son poids à 0,25 suffit à ramener le rappel à 1, et la couper améliore nettement le MRR.</p>
 {{BALAYAGE}}
 <p><b>Pourquoi les images n'aident pas encore.</b> (1) Les légendes des figures et les titres des photos sont déjà indexés en texte : la liste texte « voit » déjà ces éléments. (2) En RRF à poids égaux, un élément présent dans les deux index (figure, photo) reçoit deux votes, un passage ou un tableau un seul : la fusion favorise mécaniquement les images, alors que les réponses sont surtout dans les tableaux et passages. (3) L'encodeur texte de SigLIP associe des questions techniques en français aux images de façon peu fiable (12 requêtes sur 20 seulement au benchmark).</p>
 <p><b>Limites et honnêteté sur le réglage.</b> Les poids ont été choisis en regardant ces 18 questions : le résultat de la configuration retenue est donc optimiste (risque de surapprentissage). Il sera revalidé en semaine 5 sur un second jeu de questions, écrit sans regarder les résultats. Les éléments attendus ont été annotés avant l'évaluation et n'ont pas été modifiés après ; certains sont incomplets (voir l'échec 3). Six questions avec photo, c'est peu pour conclure sur l'apport de l'image : nous gardons la liste photo, la seule à apporter une information que le texte de la question n'a pas.</p>
@@ -198,7 +209,7 @@
 <div class="cap">Capture 1 – Recherche texte (technicien froid) : « Que signifie l'alarme HA sur la chambre froide CF-01 et que faut-il faire ? »</div>
 <div class="shot"><img src="{{CAPTURE_recherche_photo}}"></div>
 <div class="cap">Capture 2 – Recherche avec photo de l'afficheur FN-R300 (code E1, CF-02), technicien froid, configuration retenue. Les premiers résultats sont des faces avant du même régulateur : l'image identifie le modèle d'afficheur, pas la signification du code (limite analysée au § 6.3)</div>
-<div class="shot"><img src="{{CAPTURE_acces_refuse}}"></div>
+<div class="shot"><img style="max-height:58mm" src="{{CAPTURE_acces_refuse}}"></div>
 <div class="cap">Capture 3 – Accès refusé : un technicien froid tente d'ouvrir une page du manuel CTA-01 (403)</div>
 
 <!-- ======================================================== 8 -->
@@ -212,6 +223,7 @@
 <tr><td>Tableaux sans légende dans certains documents</td><td>Légende remplacée par le titre de section, titre du document préfixé : le tableau reste trouvable et citable.</td></tr>
 <tr><td>Listes image trop bruitées à poids égaux</td><td>RRF pondérée, mesurée et documentée ; réglage à revalider sur un jeu séparé (risque de surapprentissage).</td></tr>
 <tr><td>API de <code>transformers</code> 5 (sorties SigLIP)</td><td>Adaptation de l'encodeur (lecture de <code>pooler_output</code>), versions figées dans <code>requirements.txt</code>.</td></tr>
+<tr><td>SigLIP introuvable quand le chemin du projet contient des accents (Windows)</td><td><code>sentencepiece</code> n'ouvre pas ces chemins : Python lit le fichier et lui en transmet le contenu (<code>src/indexation/encodeurs.py</code>), avec un test automatique.</td></tr>
 <tr><td>Tests d'accès dépendants du GPU et de Docker</td><td>Encodeur de test déterministe et Qdrant en mémoire : <code>pytest tests/</code> passe sur n'importe quel poste.</td></tr>
 </table>
 <h2>8.2 Répartition du travail (semaine 2)</h2>

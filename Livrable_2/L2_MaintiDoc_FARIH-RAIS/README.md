@@ -48,7 +48,7 @@ Les modèles (environ 4 Go : BGE-M3, M-CLIP, SigLIP, EasyOCR) sont téléchargé
 
 Exemple d'appel de l'API (l'authentification est simulée par l'en-tête `X-Utilisateur`) :
 ```bash
-curl -X POST localhost:8000/search -H "X-Utilisateur: tech_froid_01" -F "question=Que signifie l'alarme HA ?" -F "photo=@eval/photos/q_fnr300_ha_cf02.jpg"
+curl -X POST 127.0.0.1:8000/search -H "X-Utilisateur: tech_froid_01" -F "question=Que signifie l'alarme HA ?" -F "photo=@eval/photos/q_fnr300_ha_cf02.jpg"
 ```
 
 ## 3. Modèles utilisés et temps d'indexation
@@ -67,11 +67,13 @@ Temps mesurés sur la machine de référence (RTX 4060 Laptop 8 Go, i7-13650HX, 
 
 | Étape | Durée |
 |---|---|
-| Extraction + OCR (EasyOCR) | 153.2 s |
-| Stockage (PostgreSQL + MinIO, 194 images) | 8.9 s |
-| Index texte (280 points) | 4.5 s |
-| Index image (54 points) | 3.0 s |
-| **Total** (modèles déjà téléchargés) | **181.6 s** |
+| Extraction + OCR (EasyOCR) | 453.2 s |
+| Stockage (PostgreSQL + MinIO, 194 images) | 4.8 s |
+| Index texte (280 points) | 6.3 s |
+| Index image (54 points) | 4.3 s |
+| **Total** (modèles déjà téléchargés) | **496.3 s** |
+
+Mesure du 2026-12-25, PC portable en mode d'alimentation silencieux avec d'autres programmes ouverts. Le 2026-12-11, la même commande avait pris 181.6 s.
 
 ## 4. Utilisateurs fictifs ([config/utilisateurs.yaml](config/utilisateurs.yaml))
 
@@ -96,14 +98,16 @@ maintidoc/
 │   └── api.py                     # FastAPI
 ├── app/streamlit_app.py           # page de test
 ├── scripts/                       # ingest.py, evaluer_recherche.py, benchmarks, outils du livrable 1
-├── tests/test_acces.py            # tests du contrôle d'accès
+├── tests/                         # test_acces.py (contrôle d'accès), test_encodeurs.py (chemins accentués), test_api_photo.py
 ├── eval/                          # questions_test.csv, benchmark_outils.csv, photos de requête, résultats
 ├── docs/
 │   ├── outils_L2.md               # outils, versions, licences
 │   ├── table_reference.md         # référentiel des équipements et des codes (livrable 1)
 │   ├── diagrammes/                # sources Mermaid
 │   └── veille/                    # veille_rag.md, sources_veille.csv
-└── corpus/                        # 40 documents, inventaire.csv, prompts_corpus.md (livrable 1)
+├── corpus/                        # 40 documents, inventaire.csv, prompts_corpus.md (livrable 1)
+├── Livrable_1/                    # rendu du livrable 1 (ZIP + dossier)
+└── Livrable_2/                    # rendu du livrable 2 (ZIP + dossier)
 ```
 
 Aucun secret n'est versionné. Les mots de passe locaux se trouvent dans `.env`, qui est exclu par `.gitignore`.

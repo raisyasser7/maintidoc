@@ -31,7 +31,7 @@
 - **Problème.** Une partie de l'information est dans les figures (face avant d'un régulateur, schémas) et dans les photos de terrain.
 - **Approches courantes.** (a) Encodeur texte-image de type CLIP : images et questions dans le même espace ; SigLIP remplace la perte softmax par une perte sigmoïde par paire et se comporte mieux aux petits lots [S6]. (b) Description des images par un VLM, puis indexation textuelle. (c) Recherche directe sur l'image de la page : ColPali encode les pages avec un modèle vision-langage et évite une extraction « longue et fragile » [S5].
 - **Avantages et limites.** (a) léger, mais lit mal le texte fin (codes sur un afficheur 7 segments). (b) précis mais coûteux (un appel VLM par image) et sujet aux hallucinations. (c) très bon sur les pages riches, mais index multi-vecteurs lourd et modèle de 3 milliards de paramètres, difficile sur notre GPU de 8 Go avec le VLM de la semaine 3.
-- **Retenu pour MaintiDoc.** (a) avec **benchmark de deux encodeurs multilingues** (M-CLIP, SigLIP multilingue) : **SigLIP retenu** (18 requêtes sur 26 avec la bonne figure dans le top 5, contre 16 pour M-CLIP) ; figures découpées et pages scannées indexées comme images. (b) reportée (semaine 3, avec Qwen2.5-VL). (c) écartée pour ce livrable (mémoire GPU).
+- **Retenu pour MaintiDoc.** (a) avec **benchmark de deux encodeurs multilingues** (M-CLIP, SigLIP multilingue) : **SigLIP retenu** (18 requêtes sur 26 avec la bonne figure dans le top 5, contre 15 pour M-CLIP) ; figures découpées et pages scannées indexées comme images. (b) reportée (semaine 3, avec Qwen2.5-VL). (c) écartée pour ce livrable (mémoire GPU).
 
 ### Fiche 4 — Métadonnées et contrôle d'accès
 
